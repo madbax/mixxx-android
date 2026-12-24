@@ -2,6 +2,7 @@ import "../.." as Skin
 import "../../Deck" as DeckComponent
 import Mixxx 1.0 as Mixxx
 import QtQuick
+import "BoothColors"
 
 // The deck display of the booth skin, in the style of the lower half of a
 // booth player screen: the title bar, the deck number, the remaining time,
@@ -34,8 +35,8 @@ Rectangle {
         return ("000" + number).slice(-digits);
     }
 
-    color: "#000000"
-    border.color: root.playing ? "#d8dadd" : "#2a2c30"
+    color: BoothColors.background
+    border.color: root.playing ? BoothColors.text : BoothColors.pressed
     border.width: 1
 
     Mixxx.ControlProxy {
@@ -76,6 +77,13 @@ Rectangle {
         group: root.group
         key: "rate"
     }
+    // The tempo ranges of Pioneer players: ±6, ±10, ±16 % and WIDE
+    readonly property var tempoRanges: [0.06, 0.10, 0.16, 1.0]
+
+    function nextTempoRange() {
+        const index = root.tempoRanges.findIndex(range => Math.abs(range - rateRangeControl.value) < 0.001);
+        rateRangeControl.value = root.tempoRanges[(index + 1) % root.tempoRanges.length];
+    }
     Mixxx.ControlProxy {
         id: rateRangeControl
 
@@ -103,8 +111,8 @@ Rectangle {
 
     // A small grey caption, like "REMAIN" or "TEMPO"
     component Caption: Text {
-        color: "#9a9ea6"
-        font.pixelSize: Math.round(root.unit * 0.95)
+        color: BoothColors.textDim
+        font.pixelSize: Math.max(10, Math.round(root.unit * 0.95))
     }
     // A small outlined switch, where a player has A.HOT CUE / AUTO CUE
     component Chip: Rectangle {
@@ -112,11 +120,11 @@ Rectangle {
 
         required property string label
         property bool on: false
-        property color onColor: "#ff6a13"
+        property color onColor: BoothColors.accent
         signal clicked
         signal pressAndHold
 
-        border.color: on ? onColor : "#8a8d93"
+        border.color: on ? onColor : BoothColors.textMuted
         border.width: 1
         color: "transparent"
         height: Math.round(root.unit * 1.8)
@@ -124,11 +132,11 @@ Rectangle {
 
         Text {
             anchors.fill: parent
-            color: chip.on ? chip.onColor : "#d8dadd"
+            color: chip.on ? chip.onColor : BoothColors.text
             fontSizeMode: Text.HorizontalFit
-            font.pixelSize: Math.round(root.unit * 0.95)
+            font.pixelSize: Math.max(10, Math.round(root.unit * 0.95))
             horizontalAlignment: Text.AlignHCenter
-            minimumPixelSize: 7
+            minimumPixelSize: 9
             text: chip.label
             verticalAlignment: Text.AlignVCenter
         }
@@ -150,7 +158,7 @@ Rectangle {
         anchors.rightMargin: 1
         anchors.top: parent.top
         anchors.topMargin: 1
-        color: "#1c1e22"
+        color: BoothColors.raised
         height: Math.round(root.unit * 2.3)
 
         Rectangle {
@@ -170,13 +178,13 @@ Rectangle {
 
             Text {
                 anchors.horizontalCenter: parent.horizontalCenter
-                color: "#9a9ea6"
-                font.pixelSize: Math.round(root.unit * 0.62)
+                color: BoothColors.textDim
+                font.pixelSize: Math.max(10, Math.round(root.unit * 0.62))
                 text: qsTr("DECK")
             }
             Text {
                 anchors.horizontalCenter: parent.horizontalCenter
-                color: root.playing ? "#ff6a13" : "#ffffff"
+                color: root.playing ? BoothColors.accent : BoothColors.textMax
                 font.bold: true
                 font.pixelSize: Math.round(root.unit * 1.0)
                 text: root.playing ? `((${root.deckNumber}))` : root.deckNumber
@@ -210,7 +218,7 @@ Rectangle {
             anchors.right: vinylChip.visible ? vinylChip.left : keyLabel.left
             anchors.rightMargin: 8
             anchors.verticalCenter: parent.verticalCenter
-            color: "#ffffff"
+            color: BoothColors.textMax
             elide: Text.ElideRight
             font.pixelSize: Math.round(root.unit * 1.45)
             text: root.loaded && root.currentTrack ? "♪ " + root.currentTrack.title : ""
@@ -221,7 +229,7 @@ Rectangle {
             anchors.right: parent.right
             anchors.rightMargin: 8
             anchors.verticalCenter: parent.verticalCenter
-            color: "#ffffff"
+            color: BoothColors.textMax
             font.pixelSize: Math.round(root.unit * 1.3)
             text: root.loaded ? (root.currentTrack?.keyText ?? "") : ""
         }
@@ -256,7 +264,7 @@ Rectangle {
             Chip {
                 label: "SYNC"
                 on: syncControl.value > 0
-                onColor: "#2f9bff"
+                onColor: BoothColors.skyBlue
                 onClicked: syncControl.value = syncControl.value > 0 ? 0 : 1
                 onPressAndHold: syncLeaderControl.value = root.leader ? 0 : 1
             }
@@ -279,14 +287,14 @@ Rectangle {
                 spacing: 3
 
                 Caption {
-                    color: root.showElapsed ? "#5c6068" : "#d8dadd"
+                    color: root.showElapsed ? BoothColors.textDisabled : BoothColors.text
                     text: "• " + qsTr("REMAIN")
                 }
                 Caption {
                     text: "/"
                 }
                 Caption {
-                    color: root.showElapsed ? "#d8dadd" : "#5c6068"
+                    color: root.showElapsed ? BoothColors.text : BoothColors.textDisabled
                     text: qsTr("TIME")
                 }
             }
@@ -304,8 +312,9 @@ Rectangle {
                 Text {
                     id: minutesSeconds
 
-                    color: root.loaded ? "#ffffff" : "#5c6068"
+                    color: root.loaded ? BoothColors.textMax : BoothColors.textDisabled
                     font.pixelSize: Math.round(root.unit * 3.4)
+                    font.features: { "tnum": 1 }
                     text: {
                         const total = Math.floor(Math.max(0, root.seconds));
                         return root.pad(Math.floor(total / 60), 2) + ":" + root.pad(total % 60, 2);
@@ -315,10 +324,19 @@ Rectangle {
                     anchors.baseline: minutesSeconds.baseline
                     color: minutesSeconds.color
                     font.pixelSize: Math.round(root.unit * 1.7)
+                    font.features: { "tnum": 1 }
                     text: "." + root.pad(Math.floor((Math.max(0, root.seconds) % 1) * 1000), 3)
                 }
             }
+            // Shown while pressed: the tap was taken
+            Rectangle {
+                anchors.fill: parent
+                color: BoothColors.pressOverlay
+                visible: timeMouse.pressed
+            }
             MouseArea {
+                id: timeMouse
+
                 anchors.fill: parent
                 onClicked: root.showElapsed = !root.showElapsed
             }
@@ -350,16 +368,30 @@ Rectangle {
                     id: rangeText
 
                     anchors.centerIn: parent
-                    color: "#ffffff"
-                    font.pixelSize: Math.round(root.unit * 0.95)
-                    text: Math.round(rateRangeControl.value * 100) + "%"
+                    color: BoothColors.textMax
+                    font.pixelSize: Math.max(10, Math.round(root.unit * 0.95))
+                    text: rateRangeControl.value >= 0.995 ? qsTr("WIDE") : "±" + Math.round(rateRangeControl.value * 100) + "%"
                 }
+            }
+            // Tap the tempo: the next range, like TEMPO RANGE of a player
+            // Shown while pressed: the tap was taken
+            Rectangle {
+                anchors.fill: parent
+                color: BoothColors.pressOverlay
+                visible: tempoMouse.pressed
+            }
+            MouseArea {
+                id: tempoMouse
+
+                anchors.fill: parent
+                onClicked: root.nextTempoRange()
             }
             Text {
                 anchors.bottom: parent.bottom
                 anchors.right: parent.right
-                color: root.loaded ? "#d8dadd" : "#5c6068"
+                color: root.loaded ? BoothColors.text : BoothColors.textDisabled
                 font.pixelSize: Math.round(root.unit * 1.45)
+                font.features: { "tnum": 1 }
                 text: {
                     const percent = rateControl.value * rateRangeControl.value * 100;
                     return (percent >= 0.005 ? "+" : "") + percent.toFixed(2) + "%";
@@ -374,7 +406,7 @@ Rectangle {
             anchors.bottom: parent.bottom
             anchors.right: parent.right
             anchors.top: parent.top
-            border.color: root.leader ? "#ff6a13" : "#d8dadd"
+            border.color: root.leader ? BoothColors.accent : BoothColors.text
             border.width: 1
             color: "transparent"
             width: Math.max(Math.round(root.unit * 6.2), bpmCaption.implicitWidth + masterText.implicitWidth + 12)
@@ -388,13 +420,13 @@ Rectangle {
                 Caption {
                     id: bpmCaption
 
-                    color: "#d8dadd"
+                    color: BoothColors.text
                     leftPadding: 4
                     rightPadding: 4
                     text: "BPM"
                 }
                 Rectangle {
-                    color: "#ff6a13"
+                    color: BoothColors.accent
                     height: bpmCaption.implicitHeight
                     visible: root.leader
                     width: masterText.implicitWidth + 8
@@ -404,7 +436,7 @@ Rectangle {
 
                         anchors.centerIn: parent
                         color: "#000000"
-                        font.pixelSize: Math.round(root.unit * 0.95)
+                        font.pixelSize: Math.max(10, Math.round(root.unit * 0.95))
                         text: qsTr("MASTER")
                     }
                 }
@@ -417,18 +449,28 @@ Rectangle {
                 Text {
                     id: bpmWhole
 
-                    color: root.leader ? "#ff6a13" : (root.loaded ? "#ffffff" : "#5c6068")
+                    color: root.leader ? BoothColors.accent : (root.loaded ? BoothColors.textMax : BoothColors.textDisabled)
                     font.pixelSize: Math.round(root.unit * 2.6)
+                    font.features: { "tnum": 1 }
                     text: root.loaded ? Math.floor(bpmControl.value) : "--"
                 }
                 Text {
                     anchors.baseline: bpmWhole.baseline
                     color: bpmWhole.color
                     font.pixelSize: Math.round(root.unit * 1.5)
+                    font.features: { "tnum": 1 }
                     text: root.loaded ? "." + Math.floor((bpmControl.value % 1) * 10) : ".-"
                 }
             }
+            // Shown while pressed: the tap was taken
+            Rectangle {
+                anchors.fill: parent
+                color: BoothColors.pressOverlay
+                visible: bpmMouse.pressed
+            }
             MouseArea {
+                id: bpmMouse
+
                 anchors.fill: parent
                 onClicked: beatgridPopup.open()
             }
@@ -458,6 +500,8 @@ Rectangle {
 
     // ---- Overview of the whole track, with its cue points ----
     Skin.WaveformOverview {
+        id: overview
+
         anchors.bottom: parent.bottom
         anchors.bottomMargin: 3
         anchors.left: parent.left
@@ -469,4 +513,42 @@ Rectangle {
         group: root.group
     }
     // [AI-GENERATED DISCLAIMER END: Autonomously generated by an AI agent]
+
+    // Where the track is, drawn over the overview so the hot cue lines
+    // can't hide it: the part already played is veiled, like on a player,
+    // and the play head is a white line with a dark edge and caps
+    Item {
+        readonly property real position: Math.max(0, Math.min(1, positionControl.value))
+
+        anchors.fill: overview
+        visible: root.loaded
+
+        Rectangle {
+            anchors.bottom: parent.bottom
+            anchors.left: parent.left
+            anchors.top: parent.top
+            color: BoothColors.playedVeil
+            width: Math.round(parent.width * parent.position)
+        }
+        // [AI-GENERATED DISCLAIMER START: Autonomously generated by an AI agent]
+        // A thin line with a soft dark edge, instead of a 4 px bar with caps
+        Rectangle {
+            id: playHead
+
+            anchors.bottom: parent.bottom
+            anchors.top: parent.top
+            color: Qt.rgba(0, 0, 0, 0.45)
+            width: 4
+            x: Math.round(parent.width * parent.position - width / 2)
+
+            Rectangle {
+                anchors.bottom: parent.bottom
+                anchors.horizontalCenter: parent.horizontalCenter
+                anchors.top: parent.top
+                color: "#ffffff"
+                width: 2
+            }
+        }
+        // [AI-GENERATED DISCLAIMER END: Autonomously generated by an AI agent]
+    }
 }

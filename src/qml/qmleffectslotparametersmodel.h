@@ -30,6 +30,8 @@ class QmlEffectSlotParametersModel : public QAbstractListModel {
         ControlKeyRole,
         LoadedRole,
         UnitStringRole,
+        // The parameter is a time in beats (or bars), e.g. the delay of Echo
+        IsBeatsRole,
         ValueLabelsRole,
     };
     Q_ENUM(Roles)
