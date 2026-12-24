@@ -117,6 +117,20 @@ BpmControl::BpmControl(const QString& group,
             this,
             &BpmControl::slotTranslateBeatsHalf,
             Qt::DirectConnection);
+    m_pTranslateBeatsOneEarlier = std::make_unique<ControlPushButton>(
+            ConfigKey(group, "beats_translate_beat_earlier"), false);
+    connect(m_pTranslateBeatsOneEarlier.get(),
+            &ControlObject::valueChanged,
+            this,
+            &BpmControl::slotTranslateBeatsOneEarlier,
+            Qt::DirectConnection);
+    m_pTranslateBeatsOneLater = std::make_unique<ControlPushButton>(
+            ConfigKey(group, "beats_translate_beat_later"), false);
+    connect(m_pTranslateBeatsOneLater.get(),
+            &ControlObject::valueChanged,
+            this,
+            &BpmControl::slotTranslateBeatsOneLater,
+            Qt::DirectConnection);
     m_pTranslateBeatsMove = std::make_unique<ControlEncoder>(
             ConfigKey(group, "beats_translate_move"), false);
     connect(m_pTranslateBeatsMove.get(),
@@ -349,6 +363,25 @@ void BpmControl::slotTranslateBeatsHalf(double v) {
     if (v <= 0) {
         return;
     }
+    translateBeatsBy(0.5);
+}
+
+// Whole beats: the beats stay where they are, the downbeats move by one
+void BpmControl::slotTranslateBeatsOneEarlier(double v) {
+    if (v <= 0) {
+        return;
+    }
+    translateBeatsBy(-1.0);
+}
+
+void BpmControl::slotTranslateBeatsOneLater(double v) {
+    if (v <= 0) {
+        return;
+    }
+    translateBeatsBy(1.0);
+}
+
+void BpmControl::translateBeatsBy(double beats) {
     const TrackPointer pTrack = getEngineBuffer()->getLoadedTrack();
     if (!pTrack) {
         return;
@@ -357,7 +390,7 @@ void BpmControl::slotTranslateBeatsHalf(double v) {
     if (!pBeats) {
         return;
     }
-    const auto translatedBeats = pBeats->tryTranslateBeats(0.5);
+    const auto translatedBeats = pBeats->tryTranslateBeats(beats);
     if (!translatedBeats) {
         return;
     }

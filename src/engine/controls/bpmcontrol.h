@@ -103,6 +103,8 @@ class BpmControl : public EngineControl {
     void slotTranslateBeatsEarlier(double);
     void slotTranslateBeatsLater(double);
     void slotTranslateBeatsHalf(double);
+    void slotTranslateBeatsOneEarlier(double);
+    void slotTranslateBeatsOneLater(double);
     void slotTranslateBeatsMove(double);
 
     void slotBpmTap(double value);
@@ -151,6 +153,11 @@ class BpmControl : public EngineControl {
     std::unique_ptr<ControlPushButton> m_pTranslateBeatsEarlier;
     std::unique_ptr<ControlPushButton> m_pTranslateBeatsLater;
     std::unique_ptr<ControlPushButton> m_pTranslateBeatsHalf;
+    // Move the grid by a whole beat, e.g. when the downbeats (the "1" of the
+    // bars) are on the wrong beat
+    std::unique_ptr<ControlPushButton> m_pTranslateBeatsOneEarlier;
+    std::unique_ptr<ControlPushButton> m_pTranslateBeatsOneLater;
+    void translateBeatsBy(double beats);
     std::unique_ptr<ControlEncoder> m_pTranslateBeatsMove;
     std::unique_ptr<ControlPushButton> m_pBeatsUndo;
     std::unique_ptr<ControlObject> m_pBeatsUndoPossible;
