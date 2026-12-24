@@ -259,6 +259,13 @@ void ColumnCache::slotSetKeySortOrder(double notationValue) {
     if (keyColumnIndex < 0) {
         return;
     }
+    if (fieldIndex(LIBRARYTABLE_KEY_ID) < 0) {
+        // Tables of other DJ software (e.g. Rekordbox drives) have the key
+        // as text only: sorting by key_id would fail the query and empty the
+        // list, so the text is sorted instead
+        m_columnSortByIndex[keyColumnIndex] = kSortNoCase;
+        return;
+    }
 
     // A custom COLLATE function was tested, but using CASE ... WHEN was found to be faster
     // see GitHub PR#649
