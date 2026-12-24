@@ -41,6 +41,8 @@ constexpr int kSampleClosedHat = 4;
 constexpr int kSampleOpenHat = 5;
 constexpr float kChokeSeconds = 0.003f;
 constexpr double kStepsPerBeat = 4.0;
+/// Play pressed this soon after a beat starts on that beat (in beats)
+constexpr double kStartTolerance = 0.05;
 constexpr double kRepeatRates[] = {0.0, 1.0, 2.0, 4.0, 8.0};
 constexpr int kRepeatSettings = 5;
 constexpr double kDefaultVelocity = 0.8;
@@ -129,6 +131,9 @@ GrooveStation::GrooveStation()
 
     m_pStep = std::make_unique<ControlObject>(key(QStringLiteral("step")));
     m_pStep->set(-1);
+    m_pBeat = std::make_unique<ControlObject>(key(QStringLiteral("beat")));
+    m_pBeat->set(-1);
+    m_pBeatShift = std::make_unique<ControlObject>(key(QStringLiteral("beat_shift")));
 
     for (int i = 0; i < kBanks; ++i) {
         m_pKitSounds[i] = std::make_unique<ControlObject>(
@@ -513,6 +518,18 @@ void GrooveStation::handleControls(double barBeat) {
 
     m_activeTrack = std::clamp(static_cast<int>(m_pActiveTrack->get()), 0, kTracks - 1);
 
+    // Moves the pattern by whole beats against the music, to put its
+    // first beat on the first beat of the bar of the track
+    const double beatShift = m_pBeatShift->get();
+    if (beatShift != 0.0) {
+        m_pBeatShift->set(0.0);
+        const long long steps = std::llround(beatShift * kStepsPerBeat);
+        m_startStep -= static_cast<double>(steps);
+        // The step that played moves along, so that none plays twice or
+        // is skipped because of the move
+        m_lastFired += steps;
+    }
+
     // Global clear
     const bool clear = m_pClear->get() > 0;
     if (clear && !m_previousClear) {
@@ -599,7 +616,7 @@ void GrooveStation::handleControls(double barBeat) {
 
             // Live record or capture buffer
             if (m_playing && m_pRecord->get() > 0) {
-                const double position = barBeat * kStepsPerBeat;
+                const double position = stepPosition(barBeat);
                 const long long step = m_pQuantize->get() > 0 ? std::llround(position) : static_cast<long long>(std::floor(position));
                 const int length = static_cast<int>(m_pLengths[kDrumTracks]->get());
                 const int s = wrapStep(step, length);
@@ -627,7 +644,7 @@ void GrooveStation::handleControls(double barBeat) {
             m_pSynth2NoteOn->set(0.0);
 
             if (m_playing && m_pRecord->get() > 0) {
-                const double position = barBeat * kStepsPerBeat;
+                const double position = stepPosition(barBeat);
                 const long long step = m_pQuantize->get() > 0 ? std::llround(position) : static_cast<long long>(std::floor(position));
                 const int length = static_cast<int>(m_pLengths[kDrumTracks + 1]->get());
                 const int s = wrapStep(step, length);
@@ -648,11 +665,16 @@ void GrooveStation::handleControls(double barBeat) {
     const bool playing = m_pPlay->get() > 0;
     if (playing != m_playing) {
         m_playing = playing;
-        const double position = barBeat * kStepsPerBeat;
-        const double step = std::floor(position);
-        m_lastFired = static_cast<long long>(step) - (position - step < 0.05 ? 1 : 0);
-        if (!playing) {
+        if (playing) {
+            // The pattern starts on its first step, on a beat of the music:
+            // this one if it has only just begun, otherwise the next one
+            const double beat = std::floor(barBeat);
+            const double startBeat = barBeat - beat < kStartTolerance ? beat : beat + 1.0;
+            m_startStep = startBeat * kStepsPerBeat;
+            m_lastFired = -1;
+        } else {
             m_pStep->set(-1);
+            m_pBeat->set(-1);
             for (auto& pS : m_pSteps) {
                 pS->set(-1);
             }
@@ -676,7 +698,7 @@ void GrooveStation::handleControls(double barBeat) {
                         std::floor(barBeat * kRepeatRates[repeat]));
             }
             if (m_playing && m_pRecord->get() > 0) {
-                const double position = barBeat * kStepsPerBeat;
+                const double position = stepPosition(barBeat);
                 const long long step = m_pQuantize->get() > 0
                         ? std::llround(position)
                         : static_cast<long long>(std::floor(position));
@@ -697,7 +719,7 @@ void GrooveStation::recordCaptureBuffer() {
         if (ev.velocity <= 0.f) {
             continue;
         }
-        const double position = ev.barBeat * kStepsPerBeat;
+        const double position = stepPosition(ev.barBeat);
         const long long step = std::llround(position);
         const int t = ev.track;
         if (t < 0 || t >= kTracks) {
@@ -714,7 +736,7 @@ void GrooveStation::recordCaptureBuffer() {
 }
 
 double GrooveStation::stepPosition(double barBeat) const {
-    return barBeat * kStepsPerBeat;
+    return barBeat * kStepsPerBeat - m_startStep;
 }
 
 void GrooveStation::trigger(int track, float velocity, int sampleOverride) {
@@ -810,6 +832,7 @@ void GrooveStation::playStep(long long due) {
     // Active track playhead for global step
     const int activeLength = static_cast<int>(m_pLengths[m_activeTrack]->get());
     m_pStep->set(wrapStep(due, activeLength));
+    m_pBeat->set(wrapStep(due / static_cast<long long>(kStepsPerBeat), 4));
 }
 
 void GrooveStation::process(double barBeat, double previousBarBeat, float* pLeft, float* pRight) {
@@ -822,8 +845,10 @@ void GrooveStation::process(double barBeat, double previousBarBeat, float* pLeft
     } else if (m_stepFrames <= 0) {
         m_stepFrames = static_cast<int64_t>(m_sampleRate * 0.12f);
     }
-    if (m_playing) {
-        const double position = stepPosition(barBeat);
+    // Negative while it waits for the beat it starts on
+    const double playPosition = stepPosition(barBeat);
+    if (m_playing && playPosition >= 0.0) {
+        const double position = playPosition;
         const long long step = static_cast<long long>(std::floor(position));
         const double swing = (step & 1) ? m_swing : 0.0;
         const long long due = position >= step + swing ? step : step - 1;
@@ -844,7 +869,7 @@ void GrooveStation::process(double barBeat, double previousBarBeat, float* pLeft
                 const float vel = static_cast<float>(std::min(1.0, m_pPads[t]->get()));
                 trigger(t, vel);
                 if (m_playing && m_pRecord->get() > 0) {
-                    const double position = barBeat * kStepsPerBeat;
+                    const double position = stepPosition(barBeat);
                     const long long step = m_pQuantize->get() > 0
                             ? std::llround(position)
                             : static_cast<long long>(std::floor(position));
