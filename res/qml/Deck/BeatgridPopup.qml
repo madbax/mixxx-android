@@ -17,6 +17,8 @@ Popup {
     readonly property bool editable: root.trackLoaded && !root.locked
     // Kept in a property, or the player object can be collected
     readonly property var player: Mixxx.PlayerManager.getPlayer(root.group)
+    // Landscape phones: less height, so more buttons per row
+    readonly property bool compact: (parent ? parent.height : 600) < 520
 
     // Pressing a button of the grid controls: they act when set to 1
     component GridButton: Skin.Button {
@@ -25,7 +27,7 @@ Popup {
         required property string key
 
         Layout.fillWidth: true
-        Layout.preferredHeight: 44
+        Layout.preferredHeight: root.compact ? 36 : 44
         activeColor: Theme.accentColor
         backgroundColor: "#2e3440"
         normalColor: "#ffffff"
@@ -48,7 +50,7 @@ Popup {
 
     parent: Overlay.overlay
     anchors.centerIn: Overlay.overlay
-    width: Math.min(440, (parent ? parent.width : 440) - 20)
+    width: Math.min(root.compact ? 660 : 520, (parent ? parent.width : 520) - 20)
     modal: true
     focus: true
     padding: 12
@@ -116,7 +118,8 @@ Popup {
             Layout.fillWidth: true
             color: Theme.lightGray2
             font.pixelSize: 11
-            text: !root.trackLoaded ? qsTr("Load a track first.") : qsTr("If quantized play or cues start between the beats, the grid is off: try ½ BEAT first. To place it exactly, stop on a downbeat (e.g. the first kick) and tap SET DOWNBEAT HERE. Changes are saved with the track.")
+            text: !root.trackLoaded ? qsTr("Load a track first.") : qsTr("If quantized play or cues start between the beats, the grid is off: try ½ BEAT first. To place it exactly, stop on a downbeat (e.g. the first kick) and tap SET DOWNBEAT HERE. If the bars count from the wrong beat, move the \"1\" one beat with the BAR 1 arrows. Changes are saved with the track.")
+            visible: !root.compact || !root.trackLoaded
             wrapMode: Text.WordWrap
         }
 
@@ -135,7 +138,7 @@ Popup {
 
         GridLayout {
             Layout.fillWidth: true
-            columns: 2
+            columns: root.compact ? 4 : 3
             columnSpacing: 6
             rowSpacing: 6
 
@@ -157,6 +160,28 @@ Popup {
                 arrowRight: true
                 text: qsTr("LATER")
             }
+            // The "1" of the bars one beat earlier or later; the beats stay
+            GridButton {
+                key: "beats_translate_beat_earlier"
+                arrowLeft: true
+                text: qsTr("BAR 1")
+            }
+            GridButton {
+                key: "beats_translate_beat_later"
+                arrowRight: true
+                text: qsTr("BAR 1")
+            }
+            // Fine BPM, for grids that drift away over the track
+            GridButton {
+                key: "beats_adjust_slower"
+                autoRepeat: true
+                text: qsTr("BPM −0.01")
+            }
+            GridButton {
+                key: "beats_adjust_faster"
+                autoRepeat: true
+                text: qsTr("BPM +0.01")
+            }
             GridButton {
                 key: "beats_set_halve"
                 text: qsTr("BPM ÷2")
@@ -168,6 +193,11 @@ Popup {
             GridButton {
                 key: "beats_translate_match_alignment"
                 text: qsTr("MATCH OTHER DECK")
+            }
+            // Tap the beat to set the BPM
+            GridButton {
+                key: "bpm_tap"
+                text: qsTr("TAP BPM")
             }
             GridButton {
                 key: "beats_undo_adjustment"
