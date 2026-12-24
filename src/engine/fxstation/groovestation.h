@@ -107,6 +107,8 @@ class GrooveStation : public QObject {
     std::atomic<uint32_t> m_editSequence{0};
     int m_activeTrack;
     long long m_lastFired;
+    // The step of the clock the pattern started on when play was pressed
+    double m_startStep = 0.0;
     int m_repeat;
 
     std::array<std::array<std::array<std::atomic<float>, kSteps>, kTracks>, kPatterns> m_patterns;
@@ -146,6 +148,10 @@ class GrooveStation : public QObject {
     std::unique_ptr<ControlObject> m_pQuantize;
     std::unique_ptr<ControlObject> m_pClear;
     std::unique_ptr<ControlObject> m_pStep;
+    // The beat of the bar of the pattern that plays (0..3), -1 when stopped
+    std::unique_ptr<ControlObject> m_pBeat;
+    // Set to a number of beats to move the pattern by, then back to 0
+    std::unique_ptr<ControlObject> m_pBeatShift;
     std::unique_ptr<ControlObject> m_pActiveTrack;
     std::unique_ptr<ControlObject> m_pViewMode;
     std::unique_ptr<ControlObject> m_pCaptureMidi;
