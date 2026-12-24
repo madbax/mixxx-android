@@ -134,12 +134,12 @@ Category {
                         Rectangle {
                             Layout.preferredHeight: 18
                             Layout.preferredWidth: 35
-                            color: '#393939'
+                            color: Theme.adapt("#393939")
                             radius: 4
 
                             Text {
                                 anchors.centerIn: parent
-                                color: '#FFFFFF'
+                                color: Theme.adapt("#FFFFFF")
                                 font.pixelSize: 14
                                 font.weight: Font.Medium
                                 text: {
@@ -157,13 +157,13 @@ Category {
                         }
                         Text {
                             Layout.fillWidth: true
-                            color: '#FFFFFF'
+                            color: Theme.adapt("#FFFFFF")
                             font.pixelSize: 14
                             font.weight: Font.Medium
                             text: modelData.name
                         }
                         Skin.FormButton {
-                            activeColor: "#999999"
+                            activeColor: Theme.adapt("#999999")
                             text: "Create device"
                             visible: unknownDeviceRow.containsMouse || hovered || unknownDevicesList.currentIndex == index
 
@@ -180,7 +180,7 @@ Category {
                     }
                 }
                 header: Rectangle {
-                    color: "#161616"
+                    color: Theme.adapt("#161616")
                     implicitHeight: 32
                     width: ListView.view.width
 
@@ -189,7 +189,7 @@ Category {
                         anchors.leftMargin: 20
                         anchors.margins: 10
                         anchors.rightMargin: 20
-                        color: '#FFFFFF'
+                        color: Theme.adapt("#FFFFFF")
                         font.pixelSize: 16
                         font.weight: Font.DemiBold
                         text: 'Other detected devices'
@@ -209,8 +209,8 @@ Category {
         visible: root.dirty || root.selectedController
 
         Skin.FormButton {
-            activeColor: "#999999"
-            backgroundColor: "#7D3B3B"
+            activeColor: Theme.adapt("#999999")
+            backgroundColor: Theme.adapt("#7D3B3B")
             opacity: enabled ? 1.0 : 0.5
             text: "Reset"
             visible: !!root.selectedController?.mapping?.hasSettings
@@ -228,12 +228,12 @@ Category {
 
             Layout.alignment: Qt.AlignVCenter
             Layout.rightMargin: 16
-            color: "#7D3B3B"
+            color: Theme.adapt("#7D3B3B")
             text: ""
         }
         Skin.FormButton {
-            activeColor: "#999999"
-            backgroundColor: "#3F3F3F"
+            activeColor: Theme.adapt("#999999")
+            backgroundColor: Theme.adapt("#3F3F3F")
             opacity: enabled ? 1.0 : 0.5
             text: "Cancel"
 
@@ -243,8 +243,8 @@ Category {
             }
         }
         Skin.FormButton {
-            activeColor: "#999999"
-            backgroundColor: root.dirty ? "#3a60be" : "#3F3F3F"
+            activeColor: Theme.adapt("#999999")
+            backgroundColor: root.dirty ? Theme.adapt("#3a60be") : Theme.adapt("#3F3F3F")
             opacity: enabled ? 1.0 : 0.5
             text: "Save"
 

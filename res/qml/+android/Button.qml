@@ -11,7 +11,7 @@ AbstractButton {
     property bool highlight: false
     property color normalColor: Theme.buttonNormalColor
     property color pressedColor: activeColor
-    property color backgroundColor: "#2B2B2B"
+    property color backgroundColor: Theme.adapt("#2B2B2B")
     // A ◀ before or a ▶ after the text, drawn as triangles: Android draws
     // these signs as emoji
     property bool arrowLeft: false
@@ -29,7 +29,7 @@ AbstractButton {
             id: backgroundImage
 
             anchors.fill: parent
-            border.color: root.pressed ? root.activeColor : ((root.highlight || root.checked) ? "#4f74d4" : "#3a3a3a")
+            border.color: root.pressed ? root.activeColor : ((root.highlight || root.checked) ? "#4f74d4" : Theme.adapt("#3a3a3a"))
             border.width: 1
             color: root.backgroundColor
             radius: 3
@@ -96,7 +96,7 @@ AbstractButton {
             when: root.pressed
 
             PropertyChanges {
-                color: root.checked ? "#3a60be" : Theme.darkGray3
+                color: root.checked ? Theme.adapt("#3a60be") : Theme.darkGray3
                 target: backgroundImage
             }
             PropertyChanges {
@@ -109,7 +109,7 @@ AbstractButton {
             when: (root.highlight || root.checked) && !root.pressed
 
             PropertyChanges {
-                color: "#2D4EA1"
+                color: Theme.adapt("#2D4EA1")
                 target: backgroundImage
             }
             PropertyChanges {

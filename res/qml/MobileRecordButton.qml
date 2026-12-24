@@ -14,14 +14,14 @@ Rectangle {
 
     readonly property bool recording: statusControl.value > 0
     property int fontPixelSize: 10
-    property color idleColor: "#222733"
-    property color idleBorderColor: "#374151"
+    property color idleColor: Theme.adapt("#222733")
+    property color idleBorderColor: Theme.adapt("#374151")
 
     implicitHeight: 30
     implicitWidth: Math.max(recording ? 76 : 50, recRow.implicitWidth + 16)
     radius: 4
-    color: recording ? "#b71c1c" : (recMouse.pressed ? "#2e2124" : idleColor)
-    border.color: recording ? "#ff5252" : idleBorderColor
+    color: recording ? Theme.adapt("#b71c1c") : (recMouse.pressed ? Theme.adapt("#2e2124") : idleColor)
+    border.color: recording ? Theme.adapt("#ff5252") : idleBorderColor
     border.width: 1
 
     Mixxx.ControlProxy {
@@ -58,13 +58,13 @@ Rectangle {
             Layout.preferredHeight: 8
             Layout.preferredWidth: 8
             radius: 4
-            color: root.recording ? (blinkTimer.blink ? "#ff1744" : "#ff8a80") : "#78909c"
+            color: root.recording ? (blinkTimer.blink ? Theme.adapt("#ff1744") : Theme.adapt("#ff8a80")) : Theme.adapt("#78909c")
         }
         Text {
             text: root.recording ? Mixxx.Recording.durationText : "REC"
             font.bold: true
             font.pixelSize: root.fontPixelSize
-            color: root.recording ? "#ffffff" : "#b0bec5"
+            color: root.recording ? Theme.adapt("#ffffff") : Theme.adapt("#b0bec5")
         }
     }
 
@@ -91,9 +91,9 @@ Rectangle {
         padding: 18
 
         background: Rectangle {
-            color: "#181b24"
+            color: Theme.adapt("#181b24")
             radius: 10
-            border.color: "#ff5252"
+            border.color: Theme.adapt("#ff5252")
             border.width: 1
         }
 
@@ -112,7 +112,7 @@ Rectangle {
                 Layout.fillWidth: true
                 text: qsTr("%1 recorded. It is in REC of the library.").arg(Mixxx.Recording.durationText)
                 font.pixelSize: 12
-                color: "#b0bec5"
+                color: Theme.adapt("#b0bec5")
                 wrapMode: Text.WordWrap
             }
             RowLayout {
@@ -131,9 +131,9 @@ Rectangle {
                 Skin.Button {
                     Layout.preferredHeight: 44
                     Layout.preferredWidth: 140
-                    activeColor: "#ff5252"
-                    backgroundColor: "#4a1c1c"
-                    normalColor: "#ff8a80"
+                    activeColor: Theme.adapt("#ff5252")
+                    backgroundColor: Theme.adapt("#4a1c1c")
+                    normalColor: Theme.adapt("#ff8a80")
                     font.bold: true
                     text: qsTr("STOP")
                     onClicked: {

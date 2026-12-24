@@ -679,8 +679,8 @@ Category {
         anchors.left: parent.left
         anchors.right: parent.right
         height: 58
-        color: "#181b24"
-        border.color: "#282d3c"
+        color: Theme.adapt("#181b24")
+        border.color: Theme.adapt("#282d3c")
         border.width: 1
         radius: 8
 
@@ -698,8 +698,8 @@ Category {
                 Layout.preferredHeight: 34
                 Layout.preferredWidth: buttonActions.narrowFooter ? 34 : (statusRow.implicitWidth + 24)
                 radius: 17
-                color: root.dirty ? "#332200" : "#0d2b1a"
-                border.color: root.dirty ? "#ffb300" : "#00c853"
+                color: root.dirty ? Theme.adapt("#332200") : Theme.adapt("#0d2b1a")
+                border.color: root.dirty ? Theme.adapt("#ffb300") : Theme.adapt("#00c853")
                 border.width: 1
 
                 RowLayout {
@@ -710,14 +710,14 @@ Category {
                         text: root.dirty ? "●" : "✓"
                         font.bold: true
                         font.pixelSize: 13
-                        color: root.dirty ? "#ffb300" : "#00e676"
+                        color: root.dirty ? Theme.adapt("#ffb300") : Theme.adapt("#00e676")
                     }
                     Text {
                         visible: !buttonActions.narrowFooter
                         text: root.dirty ? qsTr("Unsaved changes") : qsTr("Waveforms saved")
                         font.bold: true
                         font.pixelSize: 12
-                        color: root.dirty ? "#ffe082" : "#b9f6ca"
+                        color: root.dirty ? Theme.adapt("#ffe082") : Theme.adapt("#b9f6ca")
                     }
                 }
             }
@@ -727,7 +727,7 @@ Category {
                 id: errorMessage
                 Layout.alignment: Qt.AlignVCenter
                 visible: text.length > 0
-                color: "#ff5252"
+                color: Theme.adapt("#ff5252")
                 font.pixelSize: 12
                 text: ""
             }
@@ -741,19 +741,19 @@ Category {
                 Layout.minimumWidth: 0
                 Layout.fillWidth: buttonActions.narrowFooter
                 radius: 6
-                color: resetMouse.pressed ? "#5c2b2b" : (resetMouse.containsMouse ? "#4a2222" : "#371e1e")
-                border.color: "#772b2b"
+                color: resetMouse.pressed ? Theme.adapt("#5c2b2b") : (resetMouse.containsMouse ? Theme.adapt("#4a2222") : Theme.adapt("#371e1e"))
+                border.color: Theme.adapt("#772b2b")
                 border.width: 1
 
                 RowLayout {
                     anchors.centerIn: parent
                     spacing: 6
-                    Text { text: "↺"; color: "#ff8a80"; font.pixelSize: 14 }
+                    Text { text: "↺"; color: Theme.adapt("#ff8a80"); font.pixelSize: 14 }
                     Text {
                         text: qsTr("Reset")
                         font.bold: true
                         font.pixelSize: 12
-                        color: "#ffcdd2"
+                        color: Theme.adapt("#ffcdd2")
                     }
                 }
 
@@ -776,8 +776,8 @@ Category {
                 Layout.fillWidth: buttonActions.narrowFooter
                 radius: 6
                 visible: root.dirty
-                color: discardMouse.pressed ? "#424242" : (discardMouse.containsMouse ? "#333333" : "#262626")
-                border.color: "#555555"
+                color: discardMouse.pressed ? Theme.adapt("#424242") : (discardMouse.containsMouse ? Theme.adapt("#333333") : Theme.adapt("#262626"))
+                border.color: Theme.adapt("#555555")
                 border.width: 1
 
                 Text {
@@ -785,7 +785,7 @@ Category {
                     text: qsTr("Discard")
                     font.bold: true
                     font.pixelSize: 13
-                    color: "#e0e0e0"
+                    color: Theme.adapt("#e0e0e0")
                 }
 
                 MouseArea {
@@ -808,9 +808,9 @@ Category {
                 Layout.fillWidth: buttonActions.narrowFooter
                 radius: 6
                 color: root.dirty
-                       ? (saveMouse.pressed ? "#009624" : (saveMouse.containsMouse ? "#00e676" : "#00c853"))
-                       : (saveMouse.pressed ? "#0d47a1" : (saveMouse.containsMouse ? "#1e88e5" : "#1976d2"))
-                border.color: root.dirty ? "#69f0ae" : "#64b5f6"
+                       ? (saveMouse.pressed ? Theme.adapt("#009624") : (saveMouse.containsMouse ? Theme.adapt("#00e676") : Theme.adapt("#00c853")))
+                       : (saveMouse.pressed ? Theme.adapt("#0d47a1") : (saveMouse.containsMouse ? Theme.adapt("#1e88e5") : Theme.adapt("#1976d2")))
+                border.color: root.dirty ? Theme.adapt("#69f0ae") : Theme.adapt("#64b5f6")
                 border.width: 1.5
 
                 RowLayout {
@@ -820,14 +820,14 @@ Category {
                     Text {
                         text: root.dirty ? "💾" : "✓"
                         font.pixelSize: 14
-                        color: "#ffffff"
+                        color: Theme.adapt("#ffffff")
                     }
 
                     Text {
                         text: root.dirty ? qsTr("Save waveforms") : qsTr("Saved")
                         font.bold: true
                         font.pixelSize: 13
-                        color: "#ffffff"
+                        color: Theme.adapt("#ffffff")
                     }
                 }
 

@@ -117,4 +117,36 @@ QtObject {
     property color libraryKeyHarmonicColor: "#00b0ff"
     property color libraryKeyHarmonicText: "#00e5ff"
     property color libraryKeyHarmonicBackground: "#00b0ff22"
+
+    // A light look, set by a skin (Booth's LIGHT). The shared parts
+    // (settings, FX station, popups) were drawn for a dark background with
+    // fixed colors; adapt() turns such a color into its light counterpart:
+    // greys flip (dark backgrounds become light, light text dark), dark
+    // tinted backgrounds become light tints, and bright accents get dark
+    // enough to read on white. Mid colors (filled buttons) stay.
+    property bool lightMode: false
+
+    function adapt(value) {
+        if (!lightMode) {
+            return value;
+        }
+        const c = Qt.color(value);
+        const h = c.hslHue < 0 ? 0 : c.hslHue;
+        const s = c.hslSaturation;
+        const l = c.hslLightness;
+        if (s < 0.22) {
+            // Grey: mirror the lightness, a little toward the middle so
+            // pure white text becomes near black, not harsh black
+            return Qt.hsla(h, s, Math.min(0.97, Math.max(0.08, 1 - l)), c.a);
+        }
+        if (l <= 0.3) {
+            // A dark tint used as a background: the same tint, light
+            return Qt.hsla(h, Math.min(s, 0.6), 1 - l * 0.55, c.a);
+        }
+        if (l >= 0.55) {
+            // A bright accent (text, outline): dark enough for white
+            return Qt.hsla(h, s, 0.34, c.a);
+        }
+        return value;
+    }
 }

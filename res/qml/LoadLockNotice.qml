@@ -34,9 +34,9 @@ Item {
         anchors.horizontalCenter: parent.horizontalCenter
         anchors.top: parent.top
         anchors.topMargin: 56
-        border.color: "#ef5350"
+        border.color: Theme.adapt("#ef5350")
         border.width: 2
-        color: "#4a1414"
+        color: Theme.adapt("#4a1414")
         implicitHeight: noticeText.implicitHeight + 16
         opacity: noticeTimer.running ? 1 : 0
         radius: 8
@@ -54,7 +54,7 @@ Item {
 
             anchors.fill: parent
             anchors.margins: 8
-            color: "#ffffff"
+            color: Theme.adapt("#ffffff")
             font.bold: true
             font.pixelSize: 14
             horizontalAlignment: Text.AlignHCenter

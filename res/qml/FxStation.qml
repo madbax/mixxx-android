@@ -2,6 +2,7 @@ import QtQuick
 import QtQuick.Layouts
 import Mixxx 1.0 as Mixxx
 import "." as Skin
+import "Theme"
 
 // The FX Station (src/engine/fxstation): a remix effector on the main mix
 // with Scene, Isolate, X-Pad and Release sections and its own tempo. Every
@@ -19,7 +20,7 @@ Rectangle {
     readonly property bool compact: !strip && (height < 560 || width < 760)
     property int tab: 0
 
-    color: "#0b0e13"
+    color: Theme.adapt("#0b0e13")
 
     // Touches on the gaps don't reach the library under the panel. Not a
     // MouseArea: it would take the mouse of the first finger from the others.
@@ -34,22 +35,22 @@ Rectangle {
 
         property string text: ""
         property bool active: false
-        property color activeColor: "#00e5ff"
+        property color activeColor: Theme.adapt("#00e5ff")
         property bool enabledLook: true
         signal clicked
         signal pressed
         signal released
 
-        border.color: active ? activeColor : "#323a48"
+        border.color: active ? activeColor : Theme.adapt("#323a48")
         border.width: active ? 2 : 1
-        color: buttonTap.pressed ? "#2a3240" : (active ? Qt.darker(activeColor, 2.6) : "#161b24")
+        color: buttonTap.pressed ? Theme.adapt("#2a3240") : (active ? Qt.darker(activeColor, 2.6) : Theme.adapt("#161b24"))
         opacity: enabledLook ? 1 : 0.4
         radius: 4
 
         Text {
             anchors.fill: parent
             anchors.margins: 3
-            color: button.active ? "#ffffff" : "#b0bec5"
+            color: button.active ? Theme.adapt("#ffffff") : Theme.adapt("#b0bec5")
             font.bold: true
             font.pixelSize: Math.max(9, Math.min(14, button.height * 0.32))
             fontSizeMode: Text.Fit
@@ -86,14 +87,14 @@ Rectangle {
         id: section
 
         property string title: ""
-        property color titleColor: "#00e5ff"
+        property color titleColor: Theme.adapt("#00e5ff")
         default property alias content: body.data
         // Small buttons at the right of the title
         property alias actions: actionsRow.data
 
-        border.color: "#232a35"
+        border.color: Theme.adapt("#232a35")
         border.width: 1
-        color: "#11151c"
+        color: Theme.adapt("#11151c")
         radius: 6
 
         Text {
@@ -323,7 +324,7 @@ Rectangle {
         // or both
         actions: [
             Text {
-                color: "#90a4ae"
+                color: Theme.adapt("#90a4ae")
                 font.bold: true
                 font.pixelSize: 9
                 height: 18
@@ -339,7 +340,7 @@ Rectangle {
             },
             FxButton {
                 active: sourceXPadControl.value > 0
-                activeColor: "#ff4081"
+                activeColor: Theme.adapt("#ff4081")
                 height: 18
                 text: "X-PAD"
                 width: 52
@@ -352,7 +353,7 @@ Rectangle {
             spacing: 4
 
             Text {
-                color: "#ffab40"
+                color: Theme.adapt("#ffab40")
                 font.bold: true
                 font.pixelSize: 10
                 text: "BUILD UP"
@@ -372,14 +373,14 @@ Rectangle {
                         Layout.fillHeight: true
                         Layout.fillWidth: true
                         active: sceneOnControl.value > 0 && sceneTypeControl.value === index
-                        activeColor: "#ffab40"
+                        activeColor: Theme.adapt("#ffab40")
                         text: modelData
                         onClicked: sceneSection.select(index)
                     }
                 }
             }
             Text {
-                color: "#40c4ff"
+                color: Theme.adapt("#40c4ff")
                 font.bold: true
                 font.pixelSize: 10
                 text: "BREAK DOWN"
@@ -399,7 +400,7 @@ Rectangle {
                         Layout.fillHeight: true
                         Layout.fillWidth: true
                         active: sceneOnControl.value > 0 && sceneTypeControl.value === index + 5
-                        activeColor: "#40c4ff"
+                        activeColor: Theme.adapt("#40c4ff")
                         text: modelData
                         onClicked: sceneSection.select(index + 5)
                     }
@@ -414,7 +415,7 @@ Rectangle {
                     Layout.fillHeight: true
                     Layout.fillWidth: true
                     Layout.preferredWidth: 2
-                    accentColor: sceneSection.type < 5 ? "#ffab40" : "#40c4ff"
+                    accentColor: sceneSection.type < 5 ? Theme.adapt("#ffab40") : Theme.adapt("#40c4ff")
                     defaultValue: 0.5
                     key: "scene_dial"
                     label: "SCENE"
@@ -454,7 +455,7 @@ Rectangle {
         readonly property var hints: ["KILL ← → BOOST", "CUT ← → ADD", "TRANS ← → ROLL", "GATE ← → DRIVE"]
 
         title: "ISOLATE FX"
-        titleColor: "#69f0ae"
+        titleColor: Theme.adapt("#69f0ae")
 
         ColumnLayout {
             anchors.fill: parent
@@ -476,7 +477,7 @@ Rectangle {
                         Layout.fillWidth: true
                         Layout.preferredHeight: 30
                         active: isolateModeControl.value === index
-                        activeColor: "#69f0ae"
+                        activeColor: Theme.adapt("#69f0ae")
                         text: modelData
                         onClicked: isolateModeControl.value = index
                     }
@@ -503,7 +504,7 @@ Rectangle {
 
                         Layout.fillHeight: true
                         Layout.fillWidth: true
-                        accentColor: "#69f0ae"
+                        accentColor: Theme.adapt("#69f0ae")
                         bipolar: true
                         key: modelData[0]
                         label: modelData[1]
@@ -513,7 +514,7 @@ Rectangle {
             // What each side of the knobs does in this mode
             Text {
                 Layout.fillWidth: true
-                color: "#69f0ae"
+                color: Theme.adapt("#69f0ae")
                 font.bold: true
                 font.pixelSize: 12
                 horizontalAlignment: Text.AlignHCenter
@@ -535,7 +536,7 @@ Rectangle {
         property bool showReload: false
 
         title: "X-PAD"
-        titleColor: "#ff4081"
+        titleColor: Theme.adapt("#ff4081")
 
         actions: [
             FxButton {
@@ -573,7 +574,7 @@ Rectangle {
                         Layout.fillHeight: true
                         Layout.fillWidth: true
                         active: instrumentControl.value === index
-                        activeColor: "#ff4081"
+                        activeColor: Theme.adapt("#ff4081")
                         text: muteControl.value > 0 ? modelData + " ✕" : modelData
                         onClicked: instrumentControl.value = index
 
@@ -595,9 +596,9 @@ Rectangle {
                 Layout.fillWidth: true
                 Layout.minimumHeight: 36
                 Layout.preferredHeight: 3
-                border.color: "#ff4081"
+                border.color: Theme.adapt("#ff4081")
                 border.width: 1
-                color: "#1a1016"
+                color: Theme.adapt("#1a1016")
                 radius: 6
 
                 Row {
@@ -616,7 +617,7 @@ Rectangle {
                             // on a pad controller)
                             readonly property bool lit: divisionControl.value === index + 1 || rollControl.value > 0
 
-                            color: lit ? "#ff4081" : "transparent"
+                            color: lit ? Theme.adapt("#ff4081") : "transparent"
                             height: parent.height
                             opacity: lit ? 0.8 : 1
                             radius: 5
@@ -624,14 +625,14 @@ Rectangle {
 
                             Rectangle {
                                 anchors.right: parent.right
-                                color: "#3a2430"
+                                color: Theme.adapt("#3a2430")
                                 height: parent.height
                                 visible: parent.index < 4
                                 width: 1
                             }
                             Text {
                                 anchors.centerIn: parent
-                                color: "#ffffff"
+                                color: Theme.adapt("#ffffff")
                                 font.bold: true
                                 font.pixelSize: Math.max(11, Math.min(20, parent.height * 0.3))
                                 text: parent.modelData
@@ -690,7 +691,7 @@ Rectangle {
                             Layout.fillHeight: true
                             Layout.fillWidth: true
                             active: bankControl.value === index
-                            activeColor: "#ff4081"
+                            activeColor: Theme.adapt("#ff4081")
                             enabledLook: index === 0 || bankSounds.value > 0
                             text: "BANK " + (index + 1)
                             onClicked: bankControl.value = index
@@ -709,7 +710,7 @@ Rectangle {
                     Layout.fillWidth: true
                     Layout.minimumWidth: 56
                     Layout.preferredWidth: 80
-                    accentColor: "#ff4081"
+                    accentColor: Theme.adapt("#ff4081")
                     bipolar: true
                     key: "xpad_pitch"
                     label: "PITCH"
@@ -720,7 +721,7 @@ Rectangle {
                     Layout.fillWidth: true
                     Layout.minimumWidth: 56
                     Layout.preferredWidth: 80
-                    accentColor: "#ff4081"
+                    accentColor: Theme.adapt("#ff4081")
                     defaultValue: 0.8
                     key: "xpad_volume"
                     label: "LEVEL"
@@ -736,7 +737,7 @@ Rectangle {
                         Layout.fillHeight: true
                         Layout.fillWidth: true
                         active: overdubControl.value > 0
-                        activeColor: "#ff1744"
+                        activeColor: Theme.adapt("#ff1744")
                         text: loopStepsControl.value > 0 ? "OVERDUB ●" : "OVERDUB"
                         onClicked: overdubControl.value = overdubControl.value > 0 ? 0 : 1
                     }
@@ -744,7 +745,7 @@ Rectangle {
                         Layout.fillHeight: true
                         Layout.fillWidth: true
                         active: selectedMute.value > 0
-                        activeColor: "#ffd740"
+                        activeColor: Theme.adapt("#ffd740")
                         text: "MUTE " + xpadSection.instruments[Math.max(0, Math.min(3, instrumentControl.value))]
                         onClicked: selectedMute.value = selectedMute.value > 0 ? 0 : 1
 
@@ -770,7 +771,7 @@ Rectangle {
     // ---- Release ----
     component ReleaseSection: Section {
         title: "RELEASE FX"
-        titleColor: "#ff6e40"
+        titleColor: Theme.adapt("#ff6e40")
 
         ColumnLayout {
             anchors.fill: parent
@@ -786,7 +787,7 @@ Rectangle {
                     Layout.fillHeight: true
                     Layout.fillWidth: true
                     active: releaseActiveControl.value > 0 && releaseTypeControl.value === index
-                    activeColor: "#ff6e40"
+                    activeColor: Theme.adapt("#ff6e40")
                     text: modelData
                     onPressed: {
                         releaseTypeControl.value = index;
@@ -801,7 +802,7 @@ Rectangle {
     // ---- Tempo ----
     component ClockSection: Section {
         title: "BPM"
-        titleColor: "#e0e0e0"
+        titleColor: Theme.adapt("#e0e0e0")
 
         ColumnLayout {
             anchors.fill: parent
@@ -812,14 +813,14 @@ Rectangle {
                 spacing: 6
 
                 Text {
-                    color: "#ffffff"
+                    color: Theme.adapt("#ffffff")
                     font.bold: true
                     font.pixelSize: 26
                     text: Number(bpmControl.value).toFixed(1)
                 }
                 Text {
                     Layout.fillWidth: true
-                    color: "#90a4ae"
+                    color: Theme.adapt("#90a4ae")
                     font.bold: true
                     font.pixelSize: 11
                     text: sourceControl.value > 0 ? "DECK " + sourceControl.value : (bpmAutoControl.value > 0 ? "AUTO" : "TAP")
@@ -902,7 +903,7 @@ Rectangle {
         visible: !root.strip
 
         Text {
-            color: "#ffffff"
+            color: Theme.adapt("#ffffff")
             font.bold: true
             font.letterSpacing: 2
             font.pixelSize: 16

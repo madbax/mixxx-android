@@ -54,7 +54,7 @@ Item {
 
         anchors.fill: parent
         anchors.margins: 8
-        color: '#181818'
+        color: Theme.adapt("#181818")
         radius: root.focused ? 18 : 22
 
         Item {
@@ -270,7 +270,7 @@ Item {
             anchors.leftMargin: 22
             anchors.rightMargin: root.focused ? undefined : 10
             anchors.topMargin: root.focused ? undefined : 17
-            color: '#FFFFFF'
+            color: Theme.adapt("#FFFFFF")
             font.pixelSize: 10
             font.weight: Font.Light
             text: root.editable ? 'User device' : `Supported since ${modelData.sinceVersion}`
@@ -729,7 +729,7 @@ Item {
     DropShadow {
         anchors.fill: root
         anchors.margins: 8
-        color: "#000000"
+        color: Theme.adapt("#000000")
         horizontalOffset: 0
         radius: root.focused ? 0 : 8.0
         source: content

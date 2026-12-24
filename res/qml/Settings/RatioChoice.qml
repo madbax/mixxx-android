@@ -104,7 +104,7 @@ Item {
                         id: bottomOptionInnerEffect
 
                         anchors.fill: parent
-                        color: "#0E2A54"
+                        color: Theme.adapt("#0E2A54")
                         horizontalOffset: -1
                         radius: 8
                         samples: 32
@@ -117,7 +117,7 @@ Item {
                         id: topOptionInnerEffect
 
                         anchors.fill: parent
-                        color: "#0E2A54"
+                        color: Theme.adapt("#0E2A54")
                         horizontalOffset: 1
                         radius: 8
                         samples: 32
@@ -184,7 +184,7 @@ Item {
                 id: bottomInnerEffect
 
                 anchors.fill: parent
-                color: "#0E2A54"
+                color: Theme.adapt("#0E2A54")
                 horizontalOffset: -1
                 radius: 8
                 samples: 32
@@ -196,7 +196,7 @@ Item {
                 id: topInnerEffect
 
                 anchors.fill: parent
-                color: "#0E2A54"
+                color: Theme.adapt("#0E2A54")
                 horizontalOffset: 1
                 radius: 8
                 samples: 32
@@ -245,7 +245,7 @@ Item {
 
         anchors.fill: root
         anchors.margins: dropRatio.radius
-        color: "#80000000"
+        color: Theme.adapt("#80000000")
         horizontalOffset: 0
         radius: 4.0
         source: contentList.visible ? contentList : contentSpin
@@ -318,7 +318,7 @@ Item {
             }
             DropShadow {
                 anchors.fill: parent
-                color: "#000000"
+                color: Theme.adapt("#000000")
                 horizontalOffset: 0
                 radius: 8.0
                 source: contentPopup

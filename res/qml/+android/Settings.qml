@@ -82,7 +82,7 @@ Popup {
         color: root.backgroundColor
         opacity: parent.radius < 0 ? Math.max(0.1, 1 + parent.radius / 8) : 1
         radius: 8
-        border.color: "#383c48"
+        border.color: Theme.adapt("#383c48")
         border.width: 1
     }
 
@@ -100,7 +100,7 @@ Popup {
         Text {
             anchors.centerIn: parent
             visible: contentLoader.status !== Loader.Ready
-            color: "#90a4ae"
+            color: Theme.adapt("#90a4ae")
             font.pixelSize: 16
             text: qsTr("Loading the settings…")
         }
@@ -229,7 +229,7 @@ Popup {
                     visible: root.width >= 600
                     Layout.fillHeight: true
                     Layout.preferredWidth: Math.min(230, Math.max(160, Math.floor(parent.width * 0.22)))
-                    border.color: "#30343f"
+                    border.color: Theme.adapt("#30343f")
                     border.width: 1
                     color: Theme.darkGray
                     radius: 6
@@ -255,7 +255,7 @@ Popup {
                                 anchors.left: parent.left
                                 anchors.leftMargin: 8
                                 anchors.verticalCenter: parent.verticalCenter
-                                color: "#9e9e9e"
+                                color: Theme.adapt("#9e9e9e")
                                 font.pixelSize: 12
                                 text: qsTr("🔍 Search settings...")
                                 visible: !parent.active && searchInput.text.length === 0
@@ -284,7 +284,7 @@ Popup {
                                 anchors.right: parent.right
                                 anchors.rightMargin: 8
                                 anchors.verticalCenter: parent.verticalCenter
-                                color: "#bbdefb"
+                                color: Theme.adapt("#bbdefb")
                                 font.pixelSize: 12
                                 font.bold: true
                                 text: "×"
@@ -333,7 +333,7 @@ Popup {
 
                                 readonly property bool isSelected: ListView.isCurrentItem
 
-                                color: isSelected ? Theme.accentColor : (tapArea.pressed ? "#2a2d36" : "transparent")
+                                color: isSelected ? Theme.accentColor : (tapArea.pressed ? Theme.adapt("#2a2d36") : "transparent")
                                 height: 48
                                 radius: 6
                                 width: ListView.view.width
@@ -345,7 +345,7 @@ Popup {
                                     spacing: 10
 
                                     Text {
-                                        color: categoryDelegate.isSelected ? "#ffffff" : Theme.accentColor
+                                        color: categoryDelegate.isSelected ? Theme.adapt("#ffffff") : Theme.accentColor
                                         font.pixelSize: 18
                                         text: iconGlyph
                                     }
@@ -356,7 +356,7 @@ Popup {
 
                                         Text {
                                             Layout.fillWidth: true
-                                            color: categoryDelegate.isSelected ? "#ffffff" : "#e0e0e0"
+                                            color: categoryDelegate.isSelected ? Theme.adapt("#ffffff") : Theme.adapt("#e0e0e0")
                                             elide: Text.ElideRight
                                             font.bold: categoryDelegate.isSelected
                                             font.pixelSize: 13
@@ -365,7 +365,7 @@ Popup {
 
                                         Text {
                                             Layout.fillWidth: true
-                                            color: categoryDelegate.isSelected ? "#d0e4ff" : "#808595"
+                                            color: categoryDelegate.isSelected ? Theme.adapt("#d0e4ff") : Theme.adapt("#808595")
                                             elide: Text.ElideRight
                                             font.pixelSize: 10
                                             text: qsTr(subtext)

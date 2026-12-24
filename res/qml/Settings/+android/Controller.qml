@@ -88,9 +88,9 @@ Category {
             Rectangle {
                 Layout.fillWidth: true
                 Layout.preferredHeight: topBarCol.implicitHeight + 20
-                color: "#1c202a"
+                color: Theme.adapt("#1c202a")
                 radius: 12
-                border.color: "#2a364f"
+                border.color: Theme.adapt("#2a364f")
                 border.width: 1
                 visible: root.selectedController == null
 
@@ -108,8 +108,8 @@ Category {
                             width: 38
                             height: 38
                             radius: 19
-                            color: "#0d47a1"
-                            border.color: "#1e88e5"
+                            color: Theme.adapt("#0d47a1")
+                            border.color: Theme.adapt("#1e88e5")
                             border.width: 1
                             Text {
                                 anchors.centerIn: parent
@@ -117,7 +117,7 @@ Category {
                                 font.bold: true
                                 font.pixelSize: 11
                                 font.letterSpacing: 1
-                                color: "#64b5f6"
+                                color: Theme.adapt("#64b5f6")
                             }
                         }
 
@@ -129,7 +129,7 @@ Category {
                                 text: qsTr("DJ controllers & USB / MIDI devices")
                                 font.pixelSize: 16
                                 font.bold: true
-                                color: "#ffffff"
+                                color: Theme.adapt("#ffffff")
                             }
                             Text {
                                 text: root.activeDevices.length > 0
@@ -139,7 +139,7 @@ Category {
                                          ? qsTr("%1 device(s) detected without a mapping").arg(root.unmappedDevices.length)
                                          : qsTr("No USB controller is currently detected"))
                                 font.pixelSize: 12
-                                color: root.activeDevices.length > 0 ? "#4caf50" : (root.unmappedDevices.length > 0 ? "#ffb74d" : "#9e9e9e")
+                                color: root.activeDevices.length > 0 ? Theme.adapt("#4caf50") : (root.unmappedDevices.length > 0 ? Theme.adapt("#ffb74d") : Theme.adapt("#9e9e9e"))
                             }
                         }
 
@@ -148,8 +148,8 @@ Category {
                             Layout.preferredWidth: 230
                             Layout.preferredHeight: 38
                             radius: 8
-                            color: rescanMouse.pressed ? "#1565c0" : (rescanMouse.containsMouse ? "#1e88e5" : "#0d47a1")
-                            border.color: "#64b5f6"
+                            color: rescanMouse.pressed ? Theme.adapt("#1565c0") : (rescanMouse.containsMouse ? Theme.adapt("#1e88e5") : Theme.adapt("#0d47a1"))
+                            border.color: Theme.adapt("#64b5f6")
                             border.width: 1
 
                             RowLayout {
@@ -198,7 +198,7 @@ Category {
                                     text: root.isRescanning ? qsTr("Searching...") : qsTr("Scan for USB devices")
                                     font.pixelSize: 13
                                     font.bold: true
-                                    color: "#ffffff"
+                                    color: Theme.adapt("#ffffff")
                                 }
                             }
 
@@ -346,9 +346,9 @@ Category {
             Rectangle {
                 Layout.fillWidth: true
                 Layout.preferredHeight: 52
-                border.color: learnMouse.containsMouse ? "#00e5ff" : "#273a4b"
+                border.color: learnMouse.containsMouse ? Theme.adapt("#00e5ff") : Theme.adapt("#273a4b")
                 border.width: 1
-                color: learnMouse.pressed ? "#1d2a36" : "#181f26"
+                color: learnMouse.pressed ? Theme.adapt("#1d2a36") : Theme.adapt("#181f26")
                 radius: 12
                 visible: root.selectedController == null
 
@@ -359,14 +359,14 @@ Category {
                     spacing: 10
 
                     Text {
-                        color: "#00e5ff"
+                        color: Theme.adapt("#00e5ff")
                         font.bold: true
                         font.pixelSize: 14
                         text: qsTr("🎛 Learn controller")
                     }
                     Text {
                         Layout.fillWidth: true
-                        color: "#90a4ae"
+                        color: Theme.adapt("#90a4ae")
                         elide: Text.ElideRight
                         font.pixelSize: 12
                         text: qsTr("Make your own mapping by pressing each control (players like CDJs, controllers without a mapping)")
@@ -385,9 +385,9 @@ Category {
             Rectangle {
                 Layout.fillWidth: true
                 Layout.preferredHeight: guideContent.implicitHeight + 24
-                color: "#181f26"
+                color: Theme.adapt("#181f26")
                 radius: 12
-                border.color: "#273a4b"
+                border.color: Theme.adapt("#273a4b")
                 border.width: 1
                 visible: root.selectedController == null
 
@@ -405,7 +405,7 @@ Category {
                             text: qsTr("💡 How do I connect my DJ controller to Android properly?")
                             font.pixelSize: 14
                             font.bold: true
-                            color: "#90caf9"
+                            color: Theme.adapt("#90caf9")
                         }
 
                         Item { Layout.fillWidth: true }
@@ -414,15 +414,15 @@ Category {
                             width: 80
                             height: 24
                             radius: 12
-                            color: guideToggleArea.containsMouse ? "#263238" : "#1c252d"
-                            border.color: "#37474f"
+                            color: guideToggleArea.containsMouse ? Theme.adapt("#263238") : Theme.adapt("#1c252d")
+                            border.color: Theme.adapt("#37474f")
                             border.width: 1
 
                             Text {
                                 anchors.centerIn: parent
                                 text: root.showGuide ? qsTr("Hide") : qsTr("Show guide")
                                 font.pixelSize: 11
-                                color: "#b0bec5"
+                                color: Theme.adapt("#b0bec5")
                             }
 
                             MouseArea {
@@ -450,11 +450,11 @@ Category {
                                 width: 24
                                 height: 24
                                 radius: 12
-                                color: "#0288d1"
+                                color: Theme.adapt("#0288d1")
                                 Text {
                                     anchors.centerIn: parent
                                     text: "1"
-                                    color: "#ffffff"
+                                    color: Theme.adapt("#ffffff")
                                     font.bold: true
                                     font.pixelSize: 12
                                 }
@@ -467,12 +467,12 @@ Category {
                                     text: qsTr("USB OTG Type-C adapter")
                                     font.pixelSize: 13
                                     font.bold: true
-                                    color: "#ffffff"
+                                    color: Theme.adapt("#ffffff")
                                 }
                                 Text {
                                     text: qsTr("Use an OTG-capable USB-C to USB-B/A adapter or cable directly to the phone.")
                                     font.pixelSize: 11
-                                    color: "#b0bec5"
+                                    color: Theme.adapt("#b0bec5")
                                 }
                             }
                         }
@@ -486,11 +486,11 @@ Category {
                                 width: 24
                                 height: 24
                                 radius: 12
-                                color: "#f57c00"
+                                color: Theme.adapt("#f57c00")
                                 Text {
                                     anchors.centerIn: parent
                                     text: "2"
-                                    color: "#ffffff"
+                                    color: Theme.adapt("#ffffff")
                                     font.bold: true
                                     font.pixelSize: 12
                                 }
@@ -503,12 +503,12 @@ Category {
                                     text: qsTr("⚡ Power supply: connect through a USB-C hub")
                                     font.pixelSize: 13
                                     font.bold: true
-                                    color: "#ffa726"
+                                    color: Theme.adapt("#ffa726")
                                 }
                                 Text {
                                     text: qsTr("Tablets only supply ~500mA. To keep your controller (Pioneer DDJ-400, etc.) from flickering or disconnecting, connect the tablet charger to the USB-C PD port of the hub, the controller to a USB port of the hub, and the hub cable to the tablet.")
                                     font.pixelSize: 11
-                                    color: "#cfd8dc"
+                                    color: Theme.adapt("#cfd8dc")
                                     wrapMode: Text.WordWrap
                                     Layout.fillWidth: true
                                 }
@@ -524,11 +524,11 @@ Category {
                                 width: 24
                                 height: 24
                                 radius: 12
-                                color: "#388e3c"
+                                color: Theme.adapt("#388e3c")
                                 Text {
                                     anchors.centerIn: parent
                                     text: "3"
-                                    color: "#ffffff"
+                                    color: Theme.adapt("#ffffff")
                                     font.bold: true
                                     font.pixelSize: 12
                                 }
@@ -541,12 +541,12 @@ Category {
                                     text: qsTr("USB permission on Android")
                                     font.pixelSize: 13
                                     font.bold: true
-                                    color: "#ffffff"
+                                    color: Theme.adapt("#ffffff")
                                 }
                                 Text {
                                     text: qsTr("MIDI controllers (like the DDJ-400) need no permission. Sound cards, HID controllers and USB drives do: when Android asks 'Allow Mixxx to access the USB device?', tick 'Always use for this device' and press OK. If the question doesn't appear or you said no, press 'Scan for USB devices' to be asked again. On some Xiaomi, Redmi, OPPO and realme phones, turn on 'OTG' in the system settings first (it turns itself off after a while).")
                                     font.pixelSize: 11
-                                    color: "#b0bec5"
+                                    color: Theme.adapt("#b0bec5")
                                     wrapMode: Text.WordWrap
                                     Layout.fillWidth: true
                                 }
@@ -562,11 +562,11 @@ Category {
                                 width: 24
                                 height: 24
                                 radius: 12
-                                color: "#7b1fa2"
+                                color: Theme.adapt("#7b1fa2")
                                 Text {
                                     anchors.centerIn: parent
                                     text: "4"
-                                    color: "#ffffff"
+                                    color: Theme.adapt("#ffffff")
                                     font.bold: true
                                     font.pixelSize: 12
                                 }
@@ -579,12 +579,12 @@ Category {
                                     text: qsTr("Enable audio on the controller (main + CUE headphones)")
                                     font.pixelSize: 13
                                     font.bold: true
-                                    color: "#ffffff"
+                                    color: Theme.adapt("#ffffff")
                                 }
                                 Text {
                                     text: qsTr("• <b>Full DJ booth</b>: speakers to the RCA outputs of the controller and headphones to the front jack. Select the 'DJ controller' profile.<br>• <b>Hybrid mode</b>: if you have no external speakers, select 'Tablet + controller headphones' so the music plays through the tablet and the pre-listening through your headphones.")
                                     font.pixelSize: 11
-                                    color: "#b0bec5"
+                                    color: Theme.adapt("#b0bec5")
                                     wrapMode: Text.WordWrap
                                     Layout.fillWidth: true
                                 }
@@ -593,13 +593,13 @@ Category {
                                     Layout.preferredWidth: 260
                                     Layout.preferredHeight: 30
                                     radius: 6
-                                    color: audioBtnMouse.pressed ? "#6a1b9a" : (audioBtnMouse.containsMouse ? "#8e24aa" : "#7b1fa2")
+                                    color: audioBtnMouse.pressed ? Theme.adapt("#6a1b9a") : (audioBtnMouse.containsMouse ? Theme.adapt("#8e24aa") : Theme.adapt("#7b1fa2"))
                                     Text {
                                         anchors.centerIn: parent
                                         text: qsTr("🎧 Go to audio outputs and profiles")
                                         font.bold: true
                                         font.pixelSize: 11
-                                        color: "#ffffff"
+                                        color: Theme.adapt("#ffffff")
                                     }
                                     MouseArea {
                                         id: audioBtnMouse
@@ -621,11 +621,11 @@ Category {
                                 width: 24
                                 height: 24
                                 radius: 12
-                                color: "#00b0ff"
+                                color: Theme.adapt("#00b0ff")
                                 Text {
                                     anchors.centerIn: parent
                                     text: "5"
-                                    color: "#ffffff"
+                                    color: Theme.adapt("#ffffff")
                                     font.bold: true
                                     font.pixelSize: 12
                                 }
@@ -638,12 +638,12 @@ Category {
                                     text: qsTr("DJ mappings (.midi.xml / .js)")
                                     font.pixelSize: 13
                                     font.bold: true
-                                    color: "#80d8ff"
+                                    color: Theme.adapt("#80d8ff")
                                 }
                                 Text {
                                     text: qsTr("✓ <b>Pioneer DDJ-400</b>, FLX4, Inpulse and 100+ controllers come with an official mapping: it is assigned and enabled automatically the first time they are connected.<br>To add a new or modified mapping, copy it to the public Mixxx folder and press 'Scan for USB devices':")
                                     font.pixelSize: 11
-                                    color: "#b0bec5"
+                                    color: Theme.adapt("#b0bec5")
                                     wrapMode: Text.WordWrap
                                     Layout.fillWidth: true
                                 }
@@ -655,9 +655,9 @@ Category {
                                     Rectangle {
                                         Layout.fillWidth: true
                                         Layout.preferredHeight: 28
-                                        color: "#10161a"
+                                        color: Theme.adapt("#10161a")
                                         radius: 4
-                                        border.color: "#263238"
+                                        border.color: Theme.adapt("#263238")
                                         border.width: 1
 
                                         Text {
@@ -670,7 +670,7 @@ Category {
                                             text: Mixxx.MobileControllers.mappingsDirectory || "/storage/emulated/0/Mixxx/controllers/"
                                             font.pixelSize: 11
                                             font.family: "monospace"
-                                            color: "#80d8ff"
+                                            color: Theme.adapt("#80d8ff")
                                         }
                                     }
 
@@ -678,14 +678,14 @@ Category {
                                         Layout.preferredWidth: 150
                                         Layout.preferredHeight: 28
                                         radius: 4
-                                        color: copyMouse.pressed ? "#00838f" : (copyMouse.containsMouse ? "#0097a7" : "#00695c")
+                                        color: copyMouse.pressed ? Theme.adapt("#00838f") : (copyMouse.containsMouse ? Theme.adapt("#0097a7") : Theme.adapt("#00695c"))
 
                                         Text {
                                             anchors.centerIn: parent
                                             text: copyTimer.running ? qsTr("✓ Copied!") : qsTr("📋 Copy path")
                                             font.pixelSize: 11
                                             font.bold: true
-                                            color: "#ffffff"
+                                            color: Theme.adapt("#ffffff")
                                         }
 
                                         MouseArea {
@@ -714,13 +714,13 @@ Category {
                             Layout.fillWidth: true
                             Layout.preferredHeight: 32
                             radius: 6
-                            color: "#1e272e"
+                            color: Theme.adapt("#1e272e")
 
                             Text {
                                 anchors.centerIn: parent
                                 text: qsTr("✨ Compatible with Pioneer DDJ (FLX4, 400, SB3, 200), Hercules Inpulse, Traktor S2/S4, Numark, Reloop and 100+ controllers.")
                                 font.pixelSize: 11
-                                color: "#81c784"
+                                color: Theme.adapt("#81c784")
                             }
                         }
                     }
@@ -731,9 +731,9 @@ Category {
             Rectangle {
                 Layout.fillWidth: true
                 Layout.preferredHeight: 140
-                color: "#181818"
+                color: Theme.adapt("#181818")
                 radius: 12
-                border.color: "#2c2c2c"
+                border.color: Theme.adapt("#2c2c2c")
                 border.width: 1
                 visible: root.selectedController == null && root.activeDevices.length === 0 && root.unmappedDevices.length === 0
 
@@ -752,14 +752,14 @@ Category {
                         text: qsTr("No connected DJ controller was detected")
                         font.pixelSize: 14
                         font.bold: true
-                        color: "#9e9e9e"
+                        color: Theme.adapt("#9e9e9e")
                     }
 
                     Text {
                         Layout.alignment: Qt.AlignHCenter
                         text: qsTr("Connect your controller via USB OTG and press 'Scan for USB devices'")
                         font.pixelSize: 12
-                        color: "#616161"
+                        color: Theme.adapt("#616161")
                     }
                 }
             }
@@ -768,9 +768,9 @@ Category {
             Rectangle {
                 Layout.fillWidth: true
                 Layout.preferredHeight: 58
-                color: "#0d47a1"
+                color: Theme.adapt("#0d47a1")
                 radius: 10
-                border.color: "#42a5f5"
+                border.color: Theme.adapt("#42a5f5")
                 border.width: 1.5
                 visible: root.selectedController != null
 
@@ -791,14 +791,14 @@ Category {
                             text: qsTr("Configuring: %1").arg(root.selectedController?.name || "")
                             font.bold: true
                             font.pixelSize: 13
-                            color: "#ffffff"
+                            color: Theme.adapt("#ffffff")
                         }
                         Text {
                             text: root.selectedController?.mapping 
                                   ? qsTr("Assigned mapping: %1 (%2)").arg(root.selectedController.mapping.name).arg(root.selectedController.enabled ? qsTr("Enabled") : qsTr("Disabled"))
                                   : qsTr("Select its mapping in the drop-down list and press Save")
                             font.pixelSize: 11
-                            color: root.selectedController?.mapping ? "#a7ffeb" : "#ffe082"
+                            color: root.selectedController?.mapping ? Theme.adapt("#a7ffeb") : Theme.adapt("#ffe082")
                         }
                     }
 
@@ -807,8 +807,8 @@ Category {
                         Layout.preferredWidth: 105
                         Layout.preferredHeight: 32
                         radius: 6
-                        color: audioNavMouse.pressed ? "#4a148c" : (audioNavMouse.containsMouse ? "#7b1fa2" : "#6a1b9a")
-                        border.color: "#ce93d8"
+                        color: audioNavMouse.pressed ? Theme.adapt("#4a148c") : (audioNavMouse.containsMouse ? Theme.adapt("#7b1fa2") : Theme.adapt("#6a1b9a"))
+                        border.color: Theme.adapt("#ce93d8")
                         border.width: 1
 
                         Text {
@@ -816,7 +816,7 @@ Category {
                             text: qsTr("🎧 Audio outputs")
                             font.pixelSize: 11
                             font.bold: true
-                            color: "#ffffff"
+                            color: Theme.adapt("#ffffff")
                         }
                         MouseArea {
                             id: audioNavMouse
@@ -832,8 +832,8 @@ Category {
                         Layout.preferredWidth: 90
                         Layout.preferredHeight: 32
                         radius: 6
-                        color: backMouse.pressed ? "#0b3c8a" : (backMouse.containsMouse ? "#1565c0" : "#1976d2")
-                        border.color: "#90caf9"
+                        color: backMouse.pressed ? Theme.adapt("#0b3c8a") : (backMouse.containsMouse ? Theme.adapt("#1565c0") : Theme.adapt("#1976d2"))
+                        border.color: Theme.adapt("#90caf9")
                         border.width: 1
 
                         Text {
@@ -841,7 +841,7 @@ Category {
                             text: qsTr("Show all")
                             font.pixelSize: 11
                             font.bold: true
-                            color: "#ffffff"
+                            color: Theme.adapt("#ffffff")
                         }
                         MouseArea {
                             id: backMouse
@@ -945,12 +945,12 @@ Category {
                         Rectangle {
                             Layout.preferredHeight: 22
                             Layout.preferredWidth: 44
-                            color: '#393939'
+                            color: Theme.adapt("#393939")
                             radius: 4
 
                             Text {
                                 anchors.centerIn: parent
-                                color: '#FFFFFF'
+                                color: Theme.adapt("#FFFFFF")
                                 font.pixelSize: 12
                                 font.weight: Font.Medium
                                 text: {
@@ -968,13 +968,13 @@ Category {
                         }
                         Text {
                             Layout.fillWidth: true
-                            color: '#FFFFFF'
+                            color: Theme.adapt("#FFFFFF")
                             font.pixelSize: 14
                             font.weight: Font.Medium
                             text: modelData.name
                         }
                         Skin.FormButton {
-                            activeColor: "#1e88e5"
+                            activeColor: Theme.adapt("#1e88e5")
                             text: qsTr("Configure mapping")
                             visible: true
 
@@ -993,7 +993,7 @@ Category {
                     }
                 }
                 header: Rectangle {
-                    color: "#161616"
+                    color: Theme.adapt("#161616")
                     implicitHeight: 36
                     width: ListView.view.width
                     visible: root.unmappedDevices.length > 0
@@ -1003,7 +1003,7 @@ Category {
                         anchors.leftMargin: 20
                         anchors.margins: 10
                         anchors.rightMargin: 20
-                        color: '#FFFFFF'
+                        color: Theme.adapt("#FFFFFF")
                         font.pixelSize: 15
                         font.weight: Font.DemiBold
                         text: qsTr("Other USB devices detected without a mapping")
@@ -1020,8 +1020,8 @@ Category {
         anchors.left: parent.left
         anchors.right: parent.right
         height: 58
-        color: "#181b24"
-        border.color: "#282d3c"
+        color: Theme.adapt("#181b24")
+        border.color: Theme.adapt("#282d3c")
         border.width: 1
         radius: 8
 
@@ -1039,8 +1039,8 @@ Category {
                 Layout.preferredHeight: 34
                 Layout.preferredWidth: controllerAction.narrowFooter ? 34 : (statusRow.implicitWidth + 24)
                 radius: 17
-                color: root.dirty ? "#332200" : (root.activeDevices.length > 0 ? "#0d2b1a" : "#1a2233")
-                border.color: root.dirty ? "#ffb300" : (root.activeDevices.length > 0 ? "#00c853" : "#2196f3")
+                color: root.dirty ? Theme.adapt("#332200") : (root.activeDevices.length > 0 ? Theme.adapt("#0d2b1a") : Theme.adapt("#1a2233"))
+                border.color: root.dirty ? Theme.adapt("#ffb300") : (root.activeDevices.length > 0 ? Theme.adapt("#00c853") : Theme.adapt("#2196f3"))
                 border.width: 1
 
                 RowLayout {
@@ -1051,7 +1051,7 @@ Category {
                         text: root.dirty ? "●" : (root.activeDevices.length > 0 ? "✓" : "🎛️")
                         font.bold: true
                         font.pixelSize: 13
-                        color: root.dirty ? "#ffb300" : (root.activeDevices.length > 0 ? "#00e676" : "#64b5f6")
+                        color: root.dirty ? Theme.adapt("#ffb300") : (root.activeDevices.length > 0 ? Theme.adapt("#00e676") : Theme.adapt("#64b5f6"))
                     }
                     Text {
                         visible: !controllerAction.narrowFooter
@@ -1062,7 +1062,7 @@ Category {
                                  : (root.activeDevices.length > 0 ? qsTr("Controller ready") : qsTr("USB MIDI")))
                         font.bold: true
                         font.pixelSize: 12
-                        color: root.dirty ? "#ffe082" : (root.activeDevices.length > 0 ? "#b9f6ca" : "#bbdefb")
+                        color: root.dirty ? Theme.adapt("#ffe082") : (root.activeDevices.length > 0 ? Theme.adapt("#b9f6ca") : Theme.adapt("#bbdefb"))
                     }
                 }
             }
@@ -1072,7 +1072,7 @@ Category {
                 id: errorMessage
                 Layout.alignment: Qt.AlignVCenter
                 visible: text.length > 0
-                color: "#ff5252"
+                color: Theme.adapt("#ff5252")
                 font.pixelSize: 12
                 text: ""
             }
@@ -1087,19 +1087,19 @@ Category {
                 Layout.fillWidth: controllerAction.narrowFooter
                 radius: 6
                 visible: !!root.selectedController?.mapping?.hasSettings
-                color: resetMouse.pressed ? "#5c2b2b" : (resetMouse.containsMouse ? "#4a2222" : "#371e1e")
-                border.color: "#772b2b"
+                color: resetMouse.pressed ? Theme.adapt("#5c2b2b") : (resetMouse.containsMouse ? Theme.adapt("#4a2222") : Theme.adapt("#371e1e"))
+                border.color: Theme.adapt("#772b2b")
                 border.width: 1
 
                 RowLayout {
                     anchors.centerIn: parent
                     spacing: 6
-                    Text { text: "↺"; color: "#ff8a80"; font.pixelSize: 14 }
+                    Text { text: "↺"; color: Theme.adapt("#ff8a80"); font.pixelSize: 14 }
                     Text {
                         text: qsTr("Reset")
                         font.bold: true
                         font.pixelSize: 12
-                        color: "#ffcdd2"
+                        color: Theme.adapt("#ffcdd2")
                     }
                 }
 
@@ -1123,8 +1123,8 @@ Category {
                 Layout.fillWidth: controllerAction.narrowFooter
                 radius: 6
                 visible: root.dirty || root.selectedController !== null
-                color: discardMouse.pressed ? "#424242" : (discardMouse.containsMouse ? "#333333" : "#262626")
-                border.color: "#555555"
+                color: discardMouse.pressed ? Theme.adapt("#424242") : (discardMouse.containsMouse ? Theme.adapt("#333333") : Theme.adapt("#262626"))
+                border.color: Theme.adapt("#555555")
                 border.width: 1
 
                 Text {
@@ -1132,7 +1132,7 @@ Category {
                     text: root.selectedController ? qsTr("Back to list") : qsTr("Discard")
                     font.bold: true
                     font.pixelSize: 13
-                    color: "#e0e0e0"
+                    color: Theme.adapt("#e0e0e0")
                 }
 
                 MouseArea {
@@ -1156,9 +1156,9 @@ Category {
                 Layout.fillWidth: controllerAction.narrowFooter
                 radius: 6
                 color: root.dirty
-                       ? (saveMouse.pressed ? "#009624" : (saveMouse.containsMouse ? "#00e676" : "#00c853"))
-                       : (saveMouse.pressed ? "#0d47a1" : (saveMouse.containsMouse ? "#1e88e5" : "#1976d2"))
-                border.color: root.dirty ? "#69f0ae" : "#64b5f6"
+                       ? (saveMouse.pressed ? Theme.adapt("#009624") : (saveMouse.containsMouse ? Theme.adapt("#00e676") : Theme.adapt("#00c853")))
+                       : (saveMouse.pressed ? Theme.adapt("#0d47a1") : (saveMouse.containsMouse ? Theme.adapt("#1e88e5") : Theme.adapt("#1976d2")))
+                border.color: root.dirty ? Theme.adapt("#69f0ae") : Theme.adapt("#64b5f6")
                 border.width: 1.5
 
                 RowLayout {
@@ -1168,14 +1168,14 @@ Category {
                     Text {
                         text: root.dirty ? "💾" : "✓"
                         font.pixelSize: 14
-                        color: "#ffffff"
+                        color: Theme.adapt("#ffffff")
                     }
 
                     Text {
                         text: root.dirty ? qsTr("Save changes") : qsTr("Saved")
                         font.bold: true
                         font.pixelSize: 13
-                        color: "#ffffff"
+                        color: Theme.adapt("#ffffff")
                     }
                 }
 

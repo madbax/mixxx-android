@@ -18,22 +18,22 @@ Rectangle {
 
     // The look, for the skins
     property string title: qsTr("⚡ XY TOUCH PAD")
-    property color accentColor: "#00e5ff"
-    property color deck1Color: "#00b0ff"
-    property color deck2Color: "#ff6d00"
-    property color wetColor: "#e040fb"
-    property color holdColor: "#ab47bc"
-    property color buttonColor: "#1a222d"
-    property color buttonBorderColor: "#303e4f"
-    property color buttonTextColor: "#90a4ae"
-    property color surfaceColor: "#080b10"
-    property color surfaceBorderColor: "#1f2937"
+    property color accentColor: Theme.adapt("#00e5ff")
+    property color deck1Color: Theme.adapt("#00b0ff")
+    property color deck2Color: Theme.adapt("#ff6d00")
+    property color wetColor: Theme.adapt("#e040fb")
+    property color holdColor: Theme.adapt("#ab47bc")
+    property color buttonColor: Theme.adapt("#1a222d")
+    property color buttonBorderColor: Theme.adapt("#303e4f")
+    property color buttonTextColor: Theme.adapt("#90a4ae")
+    property color surfaceColor: Theme.adapt("#080b10")
+    property color surfaceBorderColor: Theme.adapt("#1f2937")
     property int controlRadius: 4
     property int surfaceRadius: 8
 
     signal closeRequested()
 
-    color: "#e60a0d14"
+    color: Theme.adapt("#e60a0d14")
     radius: 12
     border.color: Qt.alpha(root.accentColor, 0.4)
     border.width: 1
@@ -241,7 +241,7 @@ Rectangle {
                 Layout.preferredWidth: 62
                 radius: root.controlRadius
                 color: root.holdMode ? root.holdColor : root.buttonColor
-                border.color: root.holdMode ? "#ffffff" : root.buttonBorderColor
+                border.color: root.holdMode ? Theme.adapt("#ffffff") : root.buttonBorderColor
                 border.width: 1
 
                 Text {
@@ -249,7 +249,7 @@ Rectangle {
                     text: root.holdMode ? "🔒 HOLD" : "SNAP"
                     font.bold: true
                     font.pixelSize: 10
-                    color: root.holdMode ? "#ffffff" : root.buttonTextColor
+                    color: root.holdMode ? Theme.adapt("#ffffff") : root.buttonTextColor
                 }
 
                 MouseArea {
@@ -263,8 +263,8 @@ Rectangle {
                 Layout.preferredHeight: 28
                 Layout.preferredWidth: 54
                 radius: root.controlRadius
-                color: resetMouse.pressed ? "#455a64" : "#263238"
-                border.color: "#455a64"
+                color: resetMouse.pressed ? Theme.adapt("#455a64") : Theme.adapt("#263238")
+                border.color: Theme.adapt("#455a64")
                 border.width: 1
 
                 Text {
@@ -272,7 +272,7 @@ Rectangle {
                     text: qsTr("RESET")
                     font.bold: true
                     font.pixelSize: 10
-                    color: "#cfd8dc"
+                    color: Theme.adapt("#cfd8dc")
                 }
 
                 MouseArea {
@@ -288,14 +288,14 @@ Rectangle {
                 Layout.preferredHeight: 28
                 Layout.preferredWidth: 28
                 radius: 14
-                color: closeMouse.pressed ? "#b71c1c" : "#374151"
+                color: closeMouse.pressed ? Theme.adapt("#b71c1c") : Theme.adapt("#374151")
 
                 Text {
                     anchors.centerIn: parent
                     text: "✕"
                     font.bold: true
                     font.pixelSize: 12
-                    color: "#ffffff"
+                    color: Theme.adapt("#ffffff")
                 }
 
                 MouseArea {
@@ -459,7 +459,7 @@ Rectangle {
                     width: 12
                     height: 12
                     radius: 6
-                    color: root.isTouching ? "#ffffff" : root.accentColor
+                    color: root.isTouching ? Theme.adapt("#ffffff") : root.accentColor
                 }
             }
 

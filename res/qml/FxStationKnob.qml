@@ -1,6 +1,7 @@
 import QtQuick
 import QtQuick.Shapes
 import Mixxx 1.0 as Mixxx
+import "Theme"
 
 // A knob of the FX Station: drag up or down to turn it, double tap to set it
 // back. Bipolar knobs (-1..1) are off in the middle.
@@ -14,7 +15,7 @@ Item {
     property string hint: ""
     property bool bipolar: false
     property real defaultValue: bipolar ? 0 : 0.5
-    property color accentColor: "#00e5ff"
+    property color accentColor: Theme.adapt("#00e5ff")
     // Shown instead of the percentage
     property string valueText: ""
     readonly property real value: control.value
@@ -44,16 +45,16 @@ Item {
 
             anchors.fill: parent
             anchors.margins: parent.width * 0.12
-            border.color: "#3a4150"
+            border.color: Theme.adapt("#3a4150")
             border.width: 1
-            color: (dragHandler.active || tapHandler.pressed) ? "#262c38" : "#1a1f29"
+            color: (dragHandler.active || tapHandler.pressed) ? Theme.adapt("#262c38") : Theme.adapt("#1a1f29")
             radius: width / 2
 
             // The pointer
             Rectangle {
                 anchors.horizontalCenter: parent.horizontalCenter
                 antialiasing: true
-                color: "#ffffff"
+                color: Theme.adapt("#ffffff")
                 // Short, so that it doesn't cover the value
                 height: parent.height * 0.2
                 radius: width / 2
@@ -74,7 +75,7 @@ Item {
             ShapePath {
                 capStyle: ShapePath.RoundCap
                 fillColor: "transparent"
-                strokeColor: "#2a303b"
+                strokeColor: Theme.adapt("#2a303b")
                 strokeWidth: Math.max(3, dial.width * 0.06)
 
                 PathAngleArc {
@@ -104,7 +105,7 @@ Item {
         }
         Text {
             anchors.centerIn: parent
-            color: "#cfd8dc"
+            color: Theme.adapt("#cfd8dc")
             font.bold: true
             font.pixelSize: Math.max(9, dial.width * 0.16)
             text: root.valueText.length > 0 ? root.valueText : (root.bipolar ? (root.value > 0 ? "+" : "") + Math.round(root.value * 100) : Math.round(root.value * 100))
@@ -148,7 +149,7 @@ Item {
         anchors.horizontalCenter: parent.horizontalCenter
         anchors.top: dial.bottom
         anchors.topMargin: 2
-        color: "#90a4ae"
+        color: Theme.adapt("#90a4ae")
         font.bold: true
         font.pixelSize: Math.max(9, Math.min(13, root.width * 0.12))
         // Narrow knobs: the hint shrinks instead of overflowing

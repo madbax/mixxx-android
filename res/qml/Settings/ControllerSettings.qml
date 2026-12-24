@@ -204,7 +204,7 @@ ColumnLayout {
                         id: bottomInnerEffect
 
                         anchors.fill: parent
-                        color: "#0E2A54"
+                        color: Theme.adapt("#0E2A54")
                         horizontalOffset: -1
                         radius: 8
                         samples: 32
@@ -216,7 +216,7 @@ ColumnLayout {
                         id: topInnerEffect
 
                         anchors.fill: parent
-                        color: "#0E2A54"
+                        color: Theme.adapt("#0E2A54")
                         horizontalOffset: 1
                         radius: 8
                         samples: 32
@@ -407,7 +407,7 @@ ColumnLayout {
             id: bottomInnerEffect
 
             anchors.fill: parent
-            color: "#40000000"
+            color: Theme.adapt("#40000000")
             horizontalOffset: -2
             radius: 4
             samples: 16
@@ -419,7 +419,7 @@ ColumnLayout {
             id: topInnerEffect
 
             anchors.fill: parent
-            color: "#40000000"
+            color: Theme.adapt("#40000000")
             horizontalOffset: 2
             radius: 4
             samples: 16

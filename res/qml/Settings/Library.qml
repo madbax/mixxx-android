@@ -193,7 +193,7 @@ Category {
                         // anchors.left: parent.left
                         // anchors.right: parent.right
                         Layout.minimumWidth: sourcePane.implicitWidth
-                        color: '#0E0E0E'
+                        color: Theme.adapt("#0E0E0E")
                         implicitHeight: sourcePane.implicitHeight + 20
 
                         ColumnLayout {
@@ -234,8 +234,8 @@ Category {
                                     }
                                 }
                                 SettingComponents.FormButton {
-                                    activeColor: "#999999"
-                                    backgroundColor: "#3F3F3F"
+                                    activeColor: Theme.adapt("#999999")
+                                    backgroundColor: Theme.adapt("#3F3F3F")
                                     opacity: enabled ? 1.0 : 0.5
                                     text: qsTr("Add")
 
@@ -324,8 +324,8 @@ Category {
                                             SettingComponents.FormButton {
                                                 id: relinkButton
 
-                                                activeColor: "#999999"
-                                                backgroundColor: "#3F3F3F"
+                                                activeColor: Theme.adapt("#999999")
+                                                backgroundColor: Theme.adapt("#3F3F3F")
                                                 opacity: enabled ? 1.0 : 0.5
                                                 text: modelData.relink ? qsTr("Save to proceed") : qsTr("Relink")
                                                 visible: selected && modelData.trackCount !== undefined && !Mixxx.Library.scanner.running
@@ -352,9 +352,9 @@ Category {
                                                 SettingComponents.FormButton {
                                                     id: actionButton
 
-                                                    activeColor: "#999999"
+                                                    activeColor: Theme.adapt("#999999")
                                                     anchors.centerIn: parent
-                                                    backgroundColor: "#7D3B3B"
+                                                    backgroundColor: Theme.adapt("#7D3B3B")
                                                     opacity: enabled ? 1.0 : 0.5
                                                     text: qsTr("Remove")
                                                     visible: !removeButton.confirming
@@ -402,7 +402,7 @@ Category {
                                                 }
                                             }
                                             Text {
-                                                color: '#626262'
+                                                color: Theme.adapt("#626262")
                                                 font.italic: modelData.trackCount === undefined || modelData.totalMinute === undefined || !!modelData.relink
                                                 font.pixelSize: 14
                                                 font.weight: Font.Medium
@@ -458,8 +458,8 @@ Category {
                                 }
                             }
                             SettingComponents.FormButton {
-                                activeColor: "#999999"
-                                backgroundColor: Mixxx.Library.scanner.cancelling ? "#999999" : "#3a60be"
+                                activeColor: Theme.adapt("#999999")
+                                backgroundColor: Mixxx.Library.scanner.cancelling ? Theme.adapt("#999999") : Theme.adapt("#3a60be")
                                 enabled: !Mixxx.Library.scanner.cancelling
                                 text: qsTr("Cancel")
 
@@ -957,9 +957,9 @@ Category {
         height: 20
 
         SettingComponents.FormButton {
-            activeColor: "#999999"
+            activeColor: Theme.adapt("#999999")
             anchors.left: parent.left
-            backgroundColor: "#7D3B3B"
+            backgroundColor: Theme.adapt("#7D3B3B")
             opacity: enabled ? 1.0 : 0.5
             text: qsTr("Reset")
 
@@ -976,12 +976,12 @@ Category {
 
                 Layout.alignment: Qt.AlignVCenter
                 Layout.rightMargin: 16
-                color: "#7D3B3B"
+                color: Theme.adapt("#7D3B3B")
                 text: ""
             }
             SettingComponents.FormButton {
-                activeColor: "#999999"
-                backgroundColor: "#3F3F3F"
+                activeColor: Theme.adapt("#999999")
+                backgroundColor: Theme.adapt("#3F3F3F")
                 opacity: enabled ? 1.0 : 0.5
                 text: qsTr("Cancel")
                 visible: root.dirty
@@ -991,8 +991,8 @@ Category {
                 }
             }
             SettingComponents.FormButton {
-                activeColor: "#999999"
-                backgroundColor: root.dirty ? "#3a60be" : "#3F3F3F"
+                activeColor: Theme.adapt("#999999")
+                backgroundColor: root.dirty ? Theme.adapt("#3a60be") : Theme.adapt("#3F3F3F")
                 enabled: root.dirty
                 opacity: enabled ? 1.0 : 0.5
                 text: qsTr("Save")

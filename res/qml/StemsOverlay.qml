@@ -27,9 +27,9 @@ Item {
         padding: 16
 
         background: Rectangle {
-            color: "#14171f"
+            color: Theme.adapt("#14171f")
             radius: 10
-            border.color: "#2a3648"
+            border.color: Theme.adapt("#2a3648")
             border.width: 1
         }
 
@@ -51,7 +51,7 @@ Item {
                     Text {
                         Layout.fillWidth: true
                         text: qsTr("🎚 Stems queue")
-                        color: "#ffffff"
+                        color: Theme.adapt("#ffffff")
                         font.bold: true
                         font.pixelSize: 15
                     }
@@ -59,8 +59,8 @@ Item {
                         implicitWidth: 90
                         implicitHeight: 32
                         activeColor: Theme.accentColor
-                        backgroundColor: "#2e3440"
-                        normalColor: "#ffffff"
+                        backgroundColor: Theme.adapt("#2e3440")
+                        normalColor: Theme.adapt("#ffffff")
                         font.bold: true
                         text: qsTr("CLOSE")
                         onClicked: stemsQueuePopup.close()
@@ -90,8 +90,8 @@ Item {
         width: Math.min(560, parent.width - 40)
         implicitHeight: stemsToastText.implicitHeight + 20
         radius: 8
-        color: isError ? "#4a1e1e" : "#1e3a2a"
-        border.color: isError ? "#ef5350" : "#66bb6a"
+        color: isError ? Theme.adapt("#4a1e1e") : Theme.adapt("#1e3a2a")
+        border.color: isError ? Theme.adapt("#ef5350") : Theme.adapt("#66bb6a")
         border.width: 1
 
         Behavior on opacity {
@@ -106,7 +106,7 @@ Item {
             anchors.fill: parent
             anchors.margins: 10
             wrapMode: Text.WordWrap
-            color: "#ffffff"
+            color: Theme.adapt("#ffffff")
             font.pixelSize: 12
             text: stemsToast.text
         }

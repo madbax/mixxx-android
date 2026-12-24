@@ -30,8 +30,8 @@ Category {
                 Layout.fillWidth: true
                 Layout.preferredHeight: 110
                 radius: 8
-                color: "#161b24"
-                border.color: "#2a3648"
+                color: Theme.adapt("#161b24")
+                border.color: Theme.adapt("#2a3648")
                 border.width: 1
 
                 RowLayout {
@@ -49,8 +49,8 @@ Category {
                             id: avatarContainer
                             anchors.fill: parent
                             radius: 40
-                            color: "#0d1117"
-                            border.color: "#00e5ff"
+                            color: Theme.adapt("#0d1117")
+                            border.color: Theme.adapt("#00e5ff")
                             border.width: 2
                             clip: true
 
@@ -75,11 +75,11 @@ Category {
                                 text: "JaviLabarum"
                                 font.bold: true
                                 font.pixelSize: 18
-                                color: "#ffffff"
+                                color: Theme.adapt("#ffffff")
                             }
                             Rectangle {
-                                color: "#00b0ff22"
-                                border.color: "#00b0ff"
+                                color: Theme.adapt("#00b0ff22")
+                                border.color: Theme.adapt("#00b0ff")
                                 border.width: 1
                                 radius: 4
                                 height: 18
@@ -89,7 +89,7 @@ Category {
                                     text: qsTr("DJ / CREATOR")
                                     font.pixelSize: 7
                                     font.bold: true
-                                    color: "#00e5ff"
+                                    color: Theme.adapt("#00e5ff")
                                 }
                             }
                         }
@@ -98,14 +98,14 @@ Category {
                             text: "@javilabarumdj"
                             font.bold: true
                             font.pixelSize: 12
-                            color: "#ff9100"
+                            color: Theme.adapt("#ff9100")
                         }
 
                         Text {
                             Layout.fillWidth: true
                             wrapMode: Text.WordWrap
                             font.pixelSize: 10
-                            color: "#b0bec5"
+                            color: Theme.adapt("#b0bec5")
                             lineHeight: 1.2
                             text: qsTr("DJ, producer and app developer. Bringing a professional mixing experience and real touch control to Android devices.")
                         }
@@ -117,8 +117,8 @@ Category {
             Rectangle {
                 Layout.fillWidth: true
                 radius: 8
-                color: "#14171f"
-                border.color: "#232b38"
+                color: Theme.adapt("#14171f")
+                border.color: Theme.adapt("#232b38")
                 border.width: 1
                 implicitHeight: whyCol.implicitHeight + 20
 
@@ -138,7 +138,7 @@ Category {
                             text: qsTr("WHY THIS APP?")
                             font.bold: true
                             font.pixelSize: 12
-                            color: "#00e5ff"
+                            color: Theme.adapt("#00e5ff")
                             font.letterSpacing: 0.5
                         }
                     }
@@ -146,7 +146,7 @@ Category {
                     Rectangle {
                         Layout.fillWidth: true
                         height: 1
-                        color: "#232b38"
+                        color: Theme.adapt("#232b38")
                     }
 
                     Text {
@@ -154,7 +154,7 @@ Category {
                         wrapMode: Text.WordWrap
                         font.pixelSize: 11
                         lineHeight: 1.3
-                        color: "#cfd8dc"
+                        color: Theme.adapt("#cfd8dc")
                         text: qsTr("For a long time, DJ software on phones has been held back by expensive subscriptions, unacceptable latency or unprofessional interfaces.\n\n" +
                                    "This edition of Mixxx for Android was born from a personal need as a DJ: to have a complete, free, powerful and ultra-stable DJ booth in your pocket.\n\n" +
                                    "• Professional real-time C++ audio engine without dropouts.\n" +
@@ -169,8 +169,8 @@ Category {
             Rectangle {
                 Layout.fillWidth: true
                 radius: 8
-                color: "#14171f"
-                border.color: "#232b38"
+                color: Theme.adapt("#14171f")
+                border.color: Theme.adapt("#232b38")
                 border.width: 1
                 implicitHeight: rrssCol.implicitHeight + 20
 
@@ -190,7 +190,7 @@ Category {
                             text: qsTr("FOLLOW ME ON SOCIAL MEDIA")
                             font.bold: true
                             font.pixelSize: 12
-                            color: "#ff9100"
+                            color: Theme.adapt("#ff9100")
                             font.letterSpacing: 0.5
                         }
                     }
@@ -198,7 +198,7 @@ Category {
                     Text {
                         text: qsTr("Tap any network to open the profile and see sessions, tips, news and updates:")
                         font.pixelSize: 10
-                        color: "#90a4ae"
+                        color: Theme.adapt("#90a4ae")
                     }
 
                     RowLayout {
@@ -210,7 +210,7 @@ Category {
                             Layout.fillWidth: true
                             title: "Instagram"
                             handle: "@javilabarumdj"
-                            accentColor: "#e1306c"
+                            accentColor: Theme.adapt("#e1306c")
                             url: "https://www.instagram.com/javilabarumdj"
                         }
 
@@ -219,7 +219,7 @@ Category {
                             Layout.fillWidth: true
                             title: "TikTok"
                             handle: "@javilabarumdj"
-                            accentColor: "#00f2fe"
+                            accentColor: Theme.adapt("#00f2fe")
                             url: "https://www.tiktok.com/@javilabarumdj"
                         }
 
@@ -228,7 +228,7 @@ Category {
                             Layout.fillWidth: true
                             title: "YouTube"
                             handle: "@javilabarumdj"
-                            accentColor: "#ff0000"
+                            accentColor: Theme.adapt("#ff0000")
                             url: "https://www.youtube.com/@javilabarumdj"
                         }
                     }
@@ -326,8 +326,8 @@ Category {
             Rectangle {
                 Layout.fillWidth: true
                 radius: 8
-                color: "#161b24"
-                border.color: "#2a3648"
+                color: Theme.adapt("#161b24")
+                border.color: Theme.adapt("#2a3648")
                 border.width: 1
                 implicitHeight: thanksCol.implicitHeight + 24
 
@@ -347,7 +347,7 @@ Category {
                             text: qsTr("THANKS")
                             font.bold: true
                             font.pixelSize: 12
-                            color: "#ff9100"
+                            color: Theme.adapt("#ff9100")
                             font.letterSpacing: 0.5
                         }
                     }
@@ -360,14 +360,14 @@ Category {
                             Layout.preferredWidth: 200
                             title: "Angelos Exarchos"
                             handle: "@daedalus.music"
-                            accentColor: "#e1306c"
+                            accentColor: Theme.adapt("#e1306c")
                             url: "https://www.instagram.com/daedalus.music"
                         }
                         Text {
                             Layout.fillWidth: true
                             text: qsTr("Contributor of this app: switchable skins and the Booth skin, beatgrid editing and corrections, Rekordbox playlists, dates and beatgrids, library and drive backups, controller navigation, the DDJ-FLX4 options and SMART CFX, and fixes for the effects and Rekordbox.")
                             font.pixelSize: 10
-                            color: "#90a4ae"
+                            color: Theme.adapt("#90a4ae")
                             wrapMode: Text.WordWrap
                         }
                     }
@@ -380,14 +380,14 @@ Category {
                             Layout.preferredWidth: 200
                             title: "Dani Roman"
                             handle: "@danigiavanni"
-                            accentColor: "#e1306c"
+                            accentColor: Theme.adapt("#e1306c")
                             url: "https://www.instagram.com/danigiavanni"
                         }
                         Text {
                             Layout.fillWidth: true
                             text: qsTr("Live stems in Mixxx: his mixxx-stems project inspired the stem separation of this app.")
                             font.pixelSize: 10
-                            color: "#90a4ae"
+                            color: Theme.adapt("#90a4ae")
                             wrapMode: Text.WordWrap
                         }
                     }
@@ -398,8 +398,8 @@ Category {
             Rectangle {
                 Layout.fillWidth: true
                 radius: 8
-                color: "#161b24"
-                border.color: "#2a3648"
+                color: Theme.adapt("#161b24")
+                border.color: Theme.adapt("#2a3648")
                 border.width: 1
                 implicitHeight: updatesCol.implicitHeight + 24
 
@@ -414,13 +414,13 @@ Category {
                         Text {
                             text: "⬆"
                             font.pixelSize: 15
-                            color: "#00e5ff"
+                            color: Theme.adapt("#00e5ff")
                         }
                         Text {
                             text: qsTr("UPDATES")
                             font.bold: true
                             font.pixelSize: 12
-                            color: "#00e5ff"
+                            color: Theme.adapt("#00e5ff")
                             font.letterSpacing: 0.5
                         }
                     }
@@ -445,9 +445,9 @@ Category {
                             Layout.preferredHeight: 40
                             Layout.preferredWidth: 150
                             visible: Mixxx.AppUpdate.state === Mixxx.AppUpdate.Available || (Mixxx.AppUpdate.state === Mixxx.AppUpdate.Failed && Mixxx.AppUpdate.latestVersion !== "")
-                            activeColor: "#00e5ff"
-                            backgroundColor: "#0d3640"
-                            normalColor: "#80deea"
+                            activeColor: Theme.adapt("#00e5ff")
+                            backgroundColor: Theme.adapt("#0d3640")
+                            normalColor: Theme.adapt("#80deea")
                             font.bold: true
                             text: qsTr("DOWNLOAD")
                             onClicked: Mixxx.AppUpdate.download()
@@ -463,9 +463,9 @@ Category {
                             Layout.preferredHeight: 40
                             Layout.preferredWidth: 150
                             visible: Mixxx.AppUpdate.state === Mixxx.AppUpdate.Downloaded
-                            activeColor: "#00e5ff"
-                            backgroundColor: "#0d3640"
-                            normalColor: "#80deea"
+                            activeColor: Theme.adapt("#00e5ff")
+                            backgroundColor: Theme.adapt("#0d3640")
+                            normalColor: Theme.adapt("#80deea")
                             font.bold: true
                             text: qsTr("INSTALL")
                             onClicked: updateInstallPopup.open()
@@ -478,8 +478,8 @@ Category {
                         Layout.preferredHeight: 6
                         visible: Mixxx.AppUpdate.state === Mixxx.AppUpdate.Downloading
                         radius: 3
-                        color: "#0e1117"
-                        border.color: "#283444"
+                        color: Theme.adapt("#0e1117")
+                        border.color: Theme.adapt("#283444")
                         border.width: 1
 
                         Rectangle {
@@ -488,7 +488,7 @@ Category {
                             anchors.bottom: parent.bottom
                             width: parent.width * Mixxx.AppUpdate.progress
                             radius: 3
-                            color: "#00e5ff"
+                            color: Theme.adapt("#00e5ff")
                         }
                     }
 
@@ -499,8 +499,8 @@ Category {
                         text: Mixxx.AppUpdate.releaseNotes
                         textFormat: Text.MarkdownText
                         font.pixelSize: 11
-                        color: "#b0bec5"
-                        linkColor: "#80deea"
+                        color: Theme.adapt("#b0bec5")
+                        linkColor: Theme.adapt("#80deea")
                         wrapMode: Text.WordWrap
                         onLinkActivated: link => Qt.openUrlExternally(link)
                     }
@@ -522,8 +522,8 @@ Category {
                                 implicitWidth: 48
                                 implicitHeight: 26
                                 radius: 13
-                                color: autoCheckSwitch.checked ? "#0d3640" : "#1a202c"
-                                border.color: autoCheckSwitch.checked ? "#00e5ff" : "#546e7a"
+                                color: autoCheckSwitch.checked ? Theme.adapt("#0d3640") : Theme.adapt("#1a202c")
+                                border.color: autoCheckSwitch.checked ? Theme.adapt("#00e5ff") : Theme.adapt("#546e7a")
                                 border.width: 1
 
                                 Rectangle {
@@ -532,7 +532,7 @@ Category {
                                     width: 20
                                     height: 20
                                     radius: 10
-                                    color: autoCheckSwitch.checked ? "#00e5ff" : "#78909c"
+                                    color: autoCheckSwitch.checked ? Theme.adapt("#00e5ff") : Theme.adapt("#78909c")
                                 }
                             }
                         }
@@ -540,7 +540,7 @@ Category {
                             Layout.fillWidth: true
                             text: qsTr("Look for updates when Mixxx starts (once a day at most). The versions are read from the GitHub releases of Mixxx Android, and nothing is downloaded without asking.")
                             font.pixelSize: 10
-                            color: "#90a4ae"
+                            color: Theme.adapt("#90a4ae")
                             wrapMode: Text.WordWrap
                         }
                     }
@@ -555,8 +555,8 @@ Category {
             Rectangle {
                 Layout.fillWidth: true
                 radius: 8
-                color: "#14171f"
-                border.color: "#232b38"
+                color: Theme.adapt("#14171f")
+                border.color: Theme.adapt("#232b38")
                 border.width: 1
                 implicitHeight: infoCol.implicitHeight + 16
 
@@ -572,20 +572,20 @@ Category {
                             text: "Mixxx Android DJ Edition"
                             font.bold: true
                             font.pixelSize: 11
-                            color: "#ffffff"
+                            color: Theme.adapt("#ffffff")
                         }
                         Item { Layout.fillWidth: true }
                         Text {
                             text: `v${Mixxx.MobileApp.packageVersion} (Mixxx ${Mixxx.Application.version})`
                             font.pixelSize: 10
-                            color: "#78909c"
+                            color: Theme.adapt("#78909c")
                         }
                     }
 
                     Text {
                         text: qsTr("Based on the open source Mixxx project. Mobile adaptation by JaviLabarum.")
                         font.pixelSize: 9
-                        color: "#546e7a"
+                        color: Theme.adapt("#546e7a")
                     }
                 }
             }
@@ -601,8 +601,8 @@ Category {
 
         height: 50
         radius: 6
-        color: sMouse.pressed ? "#232b38" : "#1a202c"
-        border.color: sMouse.containsMouse ? accentColor : "#2d3748"
+        color: sMouse.pressed ? Theme.adapt("#232b38") : Theme.adapt("#1a202c")
+        border.color: sMouse.containsMouse ? accentColor : Theme.adapt("#2d3748")
         border.width: 1.5
 
         ColumnLayout {
@@ -619,7 +619,7 @@ Category {
                 Layout.alignment: Qt.AlignHCenter
                 text: sBtn.handle
                 font.pixelSize: 9
-                color: "#e2e8f0"
+                color: Theme.adapt("#e2e8f0")
             }
         }
 

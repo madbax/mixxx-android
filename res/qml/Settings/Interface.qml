@@ -364,7 +364,7 @@ Category {
                         Rectangle {
                             anchors.horizontalCenter: parent.horizontalCenter
                             anchors.verticalCenter: parent.verticalCenter
-                            color: '#343434'
+                            color: Theme.adapt("#343434")
                             height: width / 16 * 9
                             width: parent.width - 160
 
@@ -536,7 +536,7 @@ Category {
                                                 id: bottomInnerEffect
 
                                                 anchors.fill: parent
-                                                color: "#0E2A54"
+                                                color: Theme.adapt("#0E2A54")
                                                 horizontalOffset: -1
                                                 radius: 8
                                                 samples: 32
@@ -548,7 +548,7 @@ Category {
                                                 id: topInnerEffect
 
                                                 anchors.fill: parent
-                                                color: "#0E2A54"
+                                                color: Theme.adapt("#0E2A54")
                                                 horizontalOffset: 1
                                                 radius: 8
                                                 samples: 32
@@ -1530,9 +1530,9 @@ Category {
         height: 20
 
         SettingComponents.FormButton {
-            activeColor: "#999999"
+            activeColor: Theme.adapt("#999999")
             anchors.left: parent.left
-            backgroundColor: "#7D3B3B"
+            backgroundColor: Theme.adapt("#7D3B3B")
             opacity: enabled ? 1.0 : 0.5
             text: "Reset"
 
@@ -1556,12 +1556,12 @@ Category {
 
                 Layout.alignment: Qt.AlignVCenter
                 Layout.rightMargin: 16
-                color: "#7D3B3B"
+                color: Theme.adapt("#7D3B3B")
                 text: ""
             }
             SettingComponents.FormButton {
-                activeColor: "#999999"
-                backgroundColor: "#3F3F3F"
+                activeColor: Theme.adapt("#999999")
+                backgroundColor: Theme.adapt("#3F3F3F")
                 enabled: root.selectedIndex == 0 && themeColorTab.dirty || root.selectedIndex == 1 && decksTab.dirty
                 opacity: enabled ? 1.0 : 0.5
                 text: "Cancel"
@@ -1578,7 +1578,7 @@ Category {
                 }
             }
             SettingComponents.FormButton {
-                activeColor: "#999999"
+                activeColor: Theme.adapt("#999999")
                 backgroundColor: (root.selectedIndex == 0 && themeColorTab.dirty || root.selectedIndex == 1 && decksTab.dirty) ? "#3a60be" : "#3F3F3F"
                 enabled: root.selectedIndex == 0 && themeColorTab.dirty || root.selectedIndex == 1 && decksTab.dirty
                 opacity: enabled ? 1.0 : 0.5

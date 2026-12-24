@@ -21,14 +21,14 @@ AbstractButton {
             id: backgroundImage
 
             anchors.fill: parent
-            color: '#2B2B2B'
+            color: Theme.adapt("#2B2B2B")
             radius: 2
         }
         DropShadow {
             id: effect1
 
             anchors.fill: backgroundImage
-            color: "#80000000"
+            color: Theme.adapt("#80000000")
             horizontalOffset: 0
             radius: 1.0
             source: backgroundImage
@@ -38,7 +38,7 @@ AbstractButton {
             id: effect2
 
             anchors.fill: backgroundImage
-            color: "#353535"
+            color: Theme.adapt("#353535")
             horizontalOffset: 1
             radius: 1
             samples: 16
@@ -47,7 +47,7 @@ AbstractButton {
         }
         InnerShadow {
             anchors.fill: backgroundImage
-            color: "#353535"
+            color: Theme.adapt("#353535")
             horizontalOffset: -1
             radius: 1
             samples: 16
@@ -106,7 +106,7 @@ AbstractButton {
             when: root.pressed
 
             PropertyChanges {
-                color: root.checked ? "#3a60be" : Theme.darkGray3
+                color: root.checked ? Theme.adapt("#3a60be") : Theme.darkGray3
                 target: backgroundImage
             }
             PropertyChanges {
@@ -123,7 +123,7 @@ AbstractButton {
             when: (root.highlight || root.checked) && !root.pressed
 
             PropertyChanges {
-                color: "#2D4EA1"
+                color: Theme.adapt("#2D4EA1")
                 target: backgroundImage
             }
             PropertyChanges {
