@@ -332,6 +332,21 @@ Item {
         id: scratchHandler
 
         property real anchorX: 0
+        // The deck is only grabbed once the finger slides or rests a moment
+        // (scratchDelay): the first finger of a pinch must not hold or move
+        // the playing track before the second one arrives.
+        property bool scratching: false
+        readonly property real slideThreshold: 8
+
+        function startScratch() {
+            if (scratchHandler.scratching || !scratchHandler.active || zoomPinchHandler.active) {
+                return;
+            }
+            scratchHandler.anchorX = scratchHandler.point.position.x;
+            scratchPositionControl.value = 0;
+            scratchPositionEnableControl.value = 1;
+            scratchHandler.scratching = true;
+        }
 
         acceptedButtons: Qt.LeftButton
         // Do not scratch while the user is pinching to zoom.
@@ -340,9 +355,10 @@ Item {
         onActiveChanged: {
             if (scratchHandler.active) {
                 scratchHandler.anchorX = scratchHandler.point.position.x;
-                scratchPositionControl.value = 0;
-                scratchPositionEnableControl.value = 1;
+                scratchDelay.restart();
             } else {
+                scratchDelay.stop();
+                scratchHandler.scratching = false;
                 scratchPositionEnableControl.value = 0;
                 scratchPositionControl.value = 0;
             }
@@ -353,9 +369,21 @@ Item {
                 return;
             }
             const diff = scratchHandler.point.position.x - scratchHandler.anchorX;
+            if (!scratchHandler.scratching) {
+                if (Math.abs(diff) >= scratchHandler.slideThreshold) {
+                    scratchHandler.startScratch();
+                }
+                return;
+            }
             // TODO: Calculate position properly
             scratchPositionControl.value = -diff * zoomControl.value * 200;
         }
+    }
+    Timer {
+        id: scratchDelay
+
+        interval: 120
+        onTriggered: scratchHandler.startScratch()
     }
 
     // Pinch to zoom, the touch equivalent of the mouse wheel below.
@@ -379,9 +407,10 @@ Item {
             if (!zoomPinchHandler.active) {
                 return;
             }
-            // Spreading the fingers shows more detail, i.e. a higher zoom
-            // factor, which is what the waveform_zoom control counts.
-            const zoom = zoomPinchHandler.zoomOnActivation * zoomPinchHandler.currentScale;
+            // Spreading the fingers shows more detail (zooms in), i.e. less
+            // of the track: a lower waveform_zoom, which counts how much of
+            // the track is shown. Pinching shows more of it.
+            const zoom = zoomPinchHandler.zoomOnActivation / Math.max(0.01, zoomPinchHandler.currentScale);
             zoomControl.value = Math.max(1, Math.min(10, zoom));
         }
     }
