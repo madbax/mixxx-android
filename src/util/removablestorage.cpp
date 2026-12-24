@@ -26,17 +26,34 @@ QFileInfoList removableStorageRoots() {
     QFileInfoList roots;
 #if defined(__ANDROID__)
     // Android mounts USB drives and SD cards at /storage/<volume id>.
-    // "emulated" holds the internal storage of each user and "self" links to
-    // the one of the current user.
+    // Apps can't list /storage itself on newer Android versions (the listing
+    // comes back empty), so the volumes are asked from Android's
+    // StorageManager, like the FOLDER source does. Listing /storage is kept
+    // for devices where StorageManager misses a volume. "emulated" holds the
+    // internal storage of each user and "self" links to the one of the
+    // current user.
+    QStringList paths;
+    const auto addRoot = [&roots, &paths](const QFileInfo& root) {
+        const QString path = QDir::cleanPath(root.absoluteFilePath());
+        if (!paths.contains(path)) {
+            paths.append(path);
+            roots.append(QFileInfo(path));
+        }
+    };
+    for (const AndroidStorageVolume& volume : androidStorageVolumes()) {
+        if (volume.kind != AndroidStorageVolume::Kind::Internal) {
+            addRoot(QFileInfo(volume.path));
+        }
+    }
     const QFileInfoList volumes = QDir(QStringLiteral("/storage"))
                                           .entryInfoList(QDir::AllDirs | QDir::NoDotAndDotDot);
     for (const QFileInfo& volume : volumes) {
         if (volume.fileName() != QLatin1String("emulated") &&
                 volume.fileName() != QLatin1String("self")) {
-            roots.append(volume);
+            addRoot(volume);
         }
     }
-    roots.append(QFileInfo(QStringLiteral("/storage/emulated/0")));
+    addRoot(QFileInfo(QStringLiteral("/storage/emulated/0")));
     // Copies of USB sticks, read as if the stick was plugged in
     roots += QDir(kDriveCopiesFolder).entryInfoList(QDir::AllDirs | QDir::NoDotAndDotDot);
 #ifdef __ANDROID_USB_DRIVE__
@@ -67,6 +84,16 @@ QString removableStorageLabel(const QFileInfo& root) {
 #if defined(__ANDROID__)
     if (root.absolutePath() == kDriveCopiesFolder) {
         return QCoreApplication::translate("RemovableStorage", "%1 (backup)").arg(root.fileName());
+    }
+    // Android mounts drives at /storage/<id> (e.g. 1234-ABCD); the name it
+    // shows them with is the label of the file system (e.g. "MY DRIVE"), like
+    // the drive's name on a player
+    const QString path = QDir::cleanPath(root.absoluteFilePath());
+    for (const AndroidStorageVolume& volume : androidStorageVolumes()) {
+        if (volume.kind != AndroidStorageVolume::Kind::Internal &&
+                QDir::cleanPath(volume.path) == path && !volume.name.trimmed().isEmpty()) {
+            return volume.name.trimmed();
+        }
     }
 #endif
     return root.fileName();
