@@ -37,6 +37,8 @@ struct RekordboxTrack {
     QString analyzePath;
     QString key;
     QVariant color;
+    /// The artwork Rekordbox exported (a .jpg on the drive), or empty
+    QString artwork = QString();
 };
 
 /// The tracks of the Rekordbox playlist that `pModel` shows, in the order

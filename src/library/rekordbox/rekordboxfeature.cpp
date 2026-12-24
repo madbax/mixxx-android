@@ -28,6 +28,11 @@
 #include "moc_rekordboxfeature.cpp"
 #include "track/beats.h"
 #include "track/cue.h"
+#ifdef Q_OS_ANDROID
+#include <QImage>
+
+#include "library/coverart.h"
+#endif
 #include "track/keyfactory.h"
 #include "track/track.h"
 #include "util/color/color.h"
@@ -128,7 +133,10 @@ bool createLibraryTable(QSqlDatabase& database, const QString& tableName) {
             "    analyze_path TEXT,"
             "    device TEXT,"
             "    color INTEGER,"
-            "    datetime_added TEXT"
+            "    datetime_added TEXT,"
+            // The artwork Rekordbox exported for the track (a .jpg file on
+            // the drive), e.g. when the file has no cover of its own
+            "    artwork TEXT"
             ");");
 
     if (!query.exec()) {
@@ -246,7 +254,10 @@ QList<TreeItem*> findRekordboxDevices() {
                 {QStringLiteral("PIONEER/rekordbox/export.pdb"),
                         QStringLiteral(".PIONEER/rekordbox/export.pdb")});
 #endif
-        if (!findRekordboxPdbPath(device.filePath()).isEmpty()) {
+        const bool hasPdb = !findRekordboxPdbPath(device.filePath()).isEmpty();
+        qInfo() << "Rekordbox: storage root" << device.filePath()
+                << (hasPdb ? "has an export.pdb" : "has no export.pdb");
+        if (hasPdb) {
             // The devices are identified by their label, which must be unique
             const QString baseLabel = mixxx::removableStorageLabel(device);
             QString label = baseLabel;
@@ -427,6 +438,7 @@ void insertTrack(
         QMap<uint32_t, QString>& albumsMap,
         QMap<uint32_t, QString>& genresMap,
         QMap<uint32_t, QString>& keysMap,
+        const QMap<uint32_t, QString>& artworkMap,
         const QString& devicePath,
         const QString& device,
         int audioFilesCount) {
@@ -445,6 +457,7 @@ void insertTrack(
     QString comment = getText(track->comment());
     QString tracknumber = QString::number(track->track_number());
     QString anlzPath = devicePath + getText(track->analyze_path());
+    const QString artworkPath = artworkMap.value(track->artwork_id());
 
     query.bindValue(":rb_id", rbID);
     query.bindValue(":artist", artist);
@@ -462,6 +475,8 @@ void insertTrack(
     query.bindValue(":bitrate", bitrate);
     query.bindValue(":analyze_path", anlzPath);
     query.bindValue(":device", device);
+    query.bindValue(":artwork",
+            artworkPath.isEmpty() ? QVariant() : QVariant(devicePath + artworkPath));
     query.bindValue(":color",
             mixxx::RgbColor::toQVariant(
                     colorFromID(static_cast<int>(track->color_id()))));
@@ -549,10 +564,10 @@ QString parseDeviceDB(mixxx::DbConnectionPoolPtr dbConnectionPool, TreeItem* dev
     query.prepare("INSERT INTO " + kRekordboxLibraryTable +
             " (rb_id, artist, title, album, year,"
             "genre,comment,tracknumber,bpm, bitrate,duration, location,"
-            "rating,key,analyze_path,device,color,datetime_added) VALUES (:rb_id, :artist, "
+            "rating,key,analyze_path,device,color,datetime_added,artwork) VALUES (:rb_id, :artist, "
             ":title, :album, :year,:genre,"
             ":comment, :tracknumber,:bpm, :bitrate,:duration, :location,"
-            ":rating,:key,:analyze_path,:device,:color,:datetime_added)");
+            ":rating,:key,:analyze_path,:device,:color,:datetime_added,:artwork)");
 
     int audioFilesCount = 0;
 
@@ -583,9 +598,10 @@ QString parseDeviceDB(mixxx::DbConnectionPoolPtr dbConnectionPool, TreeItem* dev
     // Attempt was made to also recover HISTORY
     // playlists (which are found on removable Rekordbox devices), however
     // they didn't appear to contain valid row_ref_t structures.
-    constexpr int totalTables = 8;
+    constexpr int totalTables = 9;
 
     rekordbox_pdb_t::page_type_t tableOrder[totalTables] = {
+            rekordbox_pdb_t::PAGE_TYPE_ARTWORK,
             rekordbox_pdb_t::PAGE_TYPE_KEYS,
             rekordbox_pdb_t::PAGE_TYPE_GENRES,
             rekordbox_pdb_t::PAGE_TYPE_ARTISTS,
@@ -599,6 +615,7 @@ QString parseDeviceDB(mixxx::DbConnectionPoolPtr dbConnectionPool, TreeItem* dev
     QMap<uint32_t, QString> genresMap;
     QMap<uint32_t, QString> artistsMap;
     QMap<uint32_t, QString> albumsMap;
+    QMap<uint32_t, QString> artworkMap;
     QMap<uint32_t, QString> playlistNameMap;
     QMap<uint32_t, bool> playlistIsFolderMap;
     QMap<uint32_t, QMap<uint32_t, uint32_t>> playlistTreeMap;
@@ -644,6 +661,12 @@ QString parseDeviceDB(mixxx::DbConnectionPoolPtr dbConnectionPool, TreeItem* dev
                                                         rowRef->body());
                                         albumsMap[album->id()] = getText(album->name());
                                     } break;
+                                    case rekordbox_pdb_t::PAGE_TYPE_ARTWORK: {
+                                        auto* artwork =
+                                                static_cast<rekordbox_pdb_t::artwork_row_t*>(
+                                                        rowRef->body());
+                                        artworkMap[artwork->id()] = getText(artwork->path());
+                                    } break;
                                     case rekordbox_pdb_t::PAGE_TYPE_PLAYLIST_ENTRIES: {
                                         auto* playlistEntry =
                                                 static_cast<rekordbox_pdb_t::playlist_entry_row_t*>(
@@ -664,6 +687,7 @@ QString parseDeviceDB(mixxx::DbConnectionPoolPtr dbConnectionPool, TreeItem* dev
                                                 albumsMap,
                                                 genresMap,
                                                 keysMap,
+                                                artworkMap,
                                                 devicePath,
                                                 device,
                                                 audioFilesCount);
@@ -1560,6 +1584,7 @@ bool RekordboxPlaylistModel::isColumnHiddenByDefault(int column) {
 
 bool RekordboxPlaylistModel::isColumnInternal(int column) {
     return column == fieldIndex(ColumnCache::COLUMN_REKORDBOX_ANALYZE_PATH) ||
+            column == fieldIndex(QStringLiteral("artwork")) ||
             BaseExternalPlaylistModel::isColumnInternal(column);
 }
 
@@ -1587,7 +1612,8 @@ RekordboxFeature::RekordboxFeature(
             LIBRARYTABLE_KEY,
             LIBRARYTABLE_COLOR,
             LIBRARYTABLE_DATETIMEADDED,
-            REKORDBOX_ANALYZE_PATH};
+            REKORDBOX_ANALYZE_PATH,
+            QStringLiteral("artwork")};
 
     const QStringList searchColumns = {
             LIBRARYTABLE_ARTIST,
@@ -1828,12 +1854,22 @@ void RekordboxFeature::onRekordboxDevicesFound() {
             m_pSidebarModel->removeRows(0, root->childRows());
         }
     } else {
-        for (int deviceIndex = 0; deviceIndex < root->childRows(); deviceIndex++) {
+        // A device is the same if it has the same label at the same path (a
+        // drive that Mixxx read itself and then Android mounted has another
+        // path, and is read again)
+        const auto sameDevice = [](const TreeItem* pA, const TreeItem* pB) {
+            const QList<QString> dataA = pA->getData().value<QList<QString>>();
+            const QList<QString> dataB = pB->getData().value<QList<QString>>();
+            return pA->getLabel() == pB->getLabel() &&
+                    (dataA.isEmpty() || dataB.isEmpty() || dataA[0] == dataB[0]);
+        };
+        // Backwards, as removing a row moves the ones after it
+        for (int deviceIndex = root->childRows() - 1; deviceIndex >= 0; deviceIndex--) {
             TreeItem* child = root->child(deviceIndex);
             bool removeChild = true;
 
             for (const auto& pDeviceFound : foundDevices) {
-                if (pDeviceFound->getLabel() == child->getLabel()) {
+                if (sameDevice(pDeviceFound.get(), child)) {
                     removeChild = false;
                     break;
                 }
@@ -1854,7 +1890,7 @@ void RekordboxFeature::onRekordboxDevicesFound() {
             for (int deviceIndex = 0; deviceIndex < root->childRows(); deviceIndex++) {
                 TreeItem* child = root->child(deviceIndex);
 
-                if (pDeviceFound->getLabel() == child->getLabel()) {
+                if (sameDevice(pDeviceFound.get(), child)) {
                     // This device already exists in the TreeModel, don't add or parse is again
                     addNewChild = false;
                 }
