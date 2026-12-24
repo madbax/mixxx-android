@@ -255,7 +255,7 @@ namespace {
 std::optional<RekordboxTrack> rekordboxTrackAt(
         const QSqlDatabase& database, const QString& location) {
     QSqlQuery query(database);
-    query.prepare(QStringLiteral("SELECT analyze_path, key, color FROM ") +
+    query.prepare(QStringLiteral("SELECT analyze_path, key, color, artwork FROM ") +
             kRekordboxLibraryTable + QStringLiteral(" WHERE location=:location"));
     query.bindValue(QStringLiteral(":location"), location);
     if (!query.exec() || !query.next()) {
@@ -264,26 +264,72 @@ std::optional<RekordboxTrack> rekordboxTrackAt(
     return RekordboxTrack{location,
             query.value(0).toString(),
             query.value(1).toString(),
-            query.value(2)};
+            query.value(2),
+            query.value(3).toString()};
 }
 
-void applyRekordboxDataToTrack(const TrackPointer& pTrack, const QSqlDatabase& database) {
-    // The positions of Rekordbox are converted with the sample rate
-    if (!pTrack || pTrack->isBpmLocked() || !pTrack->getSampleRate().isValid()) {
+/// The artwork of Rekordbox becomes the cover of a track that has none
+void applyRekordboxArtwork(const TrackPointer& pTrack, const QString& artwork) {
+    if (artwork.isEmpty() || pTrack->getCoverInfo().hasImage()) {
         return;
     }
-    // Already applied, maybe changed in Mixxx since
-    const mixxx::BeatsPointer pBeats = pTrack->getBeats();
-    if (pBeats && pBeats->getSubVersion() == mixxx::rekordboxconstants::beatsSubversion) {
+    const QImage image(artwork);
+    if (image.isNull()) {
+        qInfo() << "Rekordbox: unable to read the artwork" << artwork;
         return;
+    }
+    CoverInfoRelative coverInfo;
+    coverInfo.source = CoverInfo::GUESSED;
+    coverInfo.type = CoverInfo::FILE;
+    // Absolute, so it is found from the folder of the track
+    coverInfo.coverLocation = artwork;
+    coverInfo.setImageDigest(image);
+    pTrack->setCoverInfo(coverInfo);
+    qInfo() << "Rekordbox: artwork" << artwork << "set as cover of" << pTrack->getLocation();
+}
+
+/// Returns false if the analysis could not be applied yet (the sample rate
+/// of the track is not known before the deck loaded it)
+bool applyRekordboxDataToTrack(const TrackPointer& pTrack, const QSqlDatabase& database) {
+    if (!pTrack) {
+        return true;
     }
     const std::optional<RekordboxTrack> rekordboxTrack =
             rekordboxTrackAt(database, pTrack->getLocation());
     if (!rekordboxTrack) {
-        return;
+        // Not a track of a Rekordbox drive that was opened
+        return true;
     }
-    qDebug() << "Applying the Rekordbox analysis to" << pTrack->getLocation();
+    applyRekordboxArtwork(pTrack, rekordboxTrack->artwork);
+    if (pTrack->isBpmLocked()) {
+        qInfo() << "Rekordbox: the grid of" << pTrack->getLocation()
+                << "is locked, its beatgrid and cues are not read";
+        return true;
+    }
+    // The positions of Rekordbox are converted with the sample rate
+    if (!pTrack->getSampleRate().isValid()) {
+        qInfo() << "Rekordbox: the sample rate of" << pTrack->getLocation()
+                << "is not known yet, reading the analysis once it is loaded";
+        return false;
+    }
+    // Already applied, maybe changed in Mixxx since
+    const mixxx::BeatsPointer pBeats = pTrack->getBeats();
+    if (pBeats && pBeats->getSubVersion() == mixxx::rekordboxconstants::beatsSubversion) {
+        qInfo() << "Rekordbox: the analysis of" << pTrack->getLocation() << "was read before";
+        return true;
+    }
+    qInfo() << "Rekordbox: reading the analysis of" << pTrack->getLocation() << "from"
+            << rekordboxTrack->analyzePath
+            << (QFileInfo::exists(rekordboxTrack->analyzePath) ? "(found)" : "(MISSING)");
     applyRekordboxData(pTrack, *rekordboxTrack);
+    int hotCues = 0;
+    for (const CuePointer& pCue : pTrack->getCuePoints()) {
+        if (pCue->getType() == mixxx::CueType::HotCue) {
+            ++hotCues;
+        }
+    }
+    qInfo() << "Rekordbox:" << hotCues << "hot cues after reading" << pTrack->getLocation();
+    return true;
 }
 
 void connectDeckForRekordbox(
@@ -300,6 +346,15 @@ void connectDeckForRekordbox(
             pPlayerManager,
             [database](TrackPointer pNewTrack, TrackPointer) {
                 applyRekordboxDataToTrack(pNewTrack, database);
+            });
+    // A track that is new to Mixxx has no sample rate before the deck
+    // opened it: its analysis is read then. The deck shows the cues and
+    // the grid as soon as they are set.
+    QObject::connect(pDeck,
+            &BaseTrackPlayer::newTrackLoaded,
+            pPlayerManager,
+            [database](TrackPointer pLoadedTrack) {
+                applyRekordboxDataToTrack(pLoadedTrack, database);
             });
 }
 
@@ -324,8 +379,10 @@ void applyRekordboxDataOnLoad(PlayerManager* pPlayerManager, const QSqlDatabase&
 #ifdef __HID__
 namespace {
 
-/// Android mounts a drive a few seconds after it was plugged in
+/// Android mounts a drive a few seconds after it was plugged in; slow
+/// drives take longer, so the drives are looked for once more later
 constexpr int kUsbChangeDelayMs = 4000;
+constexpr int kUsbChangeLateDelayMs = 12000;
 /// Looks again this often, this many times, while Android may still be
 /// checking a drive
 constexpr int kUsbRetryDelayMs = 30000;
@@ -339,6 +396,12 @@ class UsbDeviceWatcher : public QObject {
         m_timer.setSingleShot(true);
         m_timer.setInterval(kUsbChangeDelayMs);
         QObject::connect(&m_timer, &QTimer::timeout, pFeature, &RekordboxFeature::refreshDevices);
+        m_lateTimer.setSingleShot(true);
+        m_lateTimer.setInterval(kUsbChangeLateDelayMs);
+        QObject::connect(&m_lateTimer,
+                &QTimer::timeout,
+                pFeature,
+                &RekordboxFeature::refreshDevices);
         // Called on a Java thread
         // Again later, for a drive Android checked for a while and then
         // couldn't mount, which Mixxx reads itself
@@ -356,6 +419,7 @@ class UsbDeviceWatcher : public QObject {
                         m_timer.start();
                         m_retries = 0;
                         m_retryTimer.start(kUsbRetryDelayMs);
+                        m_lateTimer.start();
                     },
                     Qt::QueuedConnection);
         });
@@ -369,6 +433,7 @@ class UsbDeviceWatcher : public QObject {
     QTimer m_timer;
     QTimer m_retryTimer;
     int m_retries = 0;
+    QTimer m_lateTimer;
     int m_listenerId;
 };
 
