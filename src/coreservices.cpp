@@ -502,7 +502,7 @@ void CoreServices::initializeLogging() {
             logFlags);
 #ifdef Q_OS_ANDROID
     mixxx::android::installCrashReporter();
-    mixxx::android::exportPreviousLog(m_pSettingsManager->settings()->getSettingsPath());
+    mixxx::android::exportPreviousLogs(m_pSettingsManager->settings()->getSettingsPath());
 #endif
 }
 
