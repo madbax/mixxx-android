@@ -6,7 +6,8 @@ Rectangle {
 
     Drag.dragType: Drag.None
     anchors.fill: parent
-    color: selected ? Theme.accentColor : (row % 2 == 0 ? Theme.sunkenBackgroundColor : Theme.backgroundColor)
+    // Played tracks (past the threshold of Mixxx.PlayedTracks) in green
+    color: selected ? Theme.accentColor : (played_mark ? (row % 2 == 0 ? "#0f2a16" : "#13331b") : (row % 2 == 0 ? Theme.sunkenBackgroundColor : Theme.backgroundColor))
 
     Rectangle {
         id: border

@@ -3,6 +3,7 @@
 #include <qnamespace.h>
 
 #include <QAbstractProxyModel>
+#include <QFileInfo>
 #include <QObject>
 #include <QQmlEngine>
 #include <QSortFilterProxyModel>
@@ -15,6 +16,7 @@
 #include "moc_qmllibrarytracklistmodel.cpp"
 #include "qml/asyncimageprovider.h"
 #include "qml/qmllibrarytracklistcolumn.h"
+#include "qml/qmlplayedtracks.h"
 #include "qml_owned_ptr.h"
 #include "qmltrackproxy.h"
 #include "track/track.h"
@@ -31,6 +33,7 @@ const QHash<int, QByteArray> kRoleNames = {
         {QmlLibraryTrackListModel::Track, "track"},
         {QmlLibraryTrackListModel::FileURL, "file_url"},
         {QmlLibraryTrackListModel::CoverArt, "cover_art"},
+        {QmlLibraryTrackListModel::PlayedMark, "played_mark"},
 };
 
 QColor colorFromRgbCode(double colorValue) {
@@ -61,12 +64,29 @@ int browseColumn(int column) {
         return COLUMN_TYPE;
     case ColumnCache::COLUMN_LIBRARYTABLE_BITRATE:
         return COLUMN_BITRATE;
+    case ColumnCache::COLUMN_LIBRARYTABLE_GENRE:
+        return COLUMN_GENRE;
+    case ColumnCache::COLUMN_LIBRARYTABLE_COMMENT:
+        return COLUMN_COMMENT;
+    case ColumnCache::COLUMN_LIBRARYTABLE_COMPOSER:
+        return COLUMN_COMPOSER;
+    case ColumnCache::COLUMN_LIBRARYTABLE_GROUPING:
+        return COLUMN_GROUPING;
+    case ColumnCache::COLUMN_LIBRARYTABLE_ALBUMARTIST:
+        return COLUMN_ALBUMARTIST;
+    case ColumnCache::COLUMN_LIBRARYTABLE_TRACKNUMBER:
+        return COLUMN_TRACK_NUMBER;
+    case ColumnCache::COLUMN_LIBRARYTABLE_DURATION:
+        return COLUMN_DURATION;
     // Folders have no "date added", the time the file was last modified
     // takes its place
     case ColumnCache::COLUMN_LIBRARYTABLE_DATETIMEADDED:
         return COLUMN_FILE_MODIFIED_TIME;
-    default:
+    case ColumnCache::COLUMN_PLAYLISTTRACKSTABLE_POSITION:
         return column;
+    default:
+        // Not a column of the folder browser (rating, plays...)
+        return -1;
     }
 }
 } // namespace
@@ -114,6 +134,20 @@ QmlLibraryTrackListModel::QmlLibraryTrackListModel(
     }
     pTrackModel->select();
     setSourceModel(pModel);
+
+    // Played tracks change their color in every list
+    connect(QmlPlayedTracks::instance(),
+            &QmlPlayedTracks::changed,
+            this,
+            [this]() {
+                const int rows = rowCount();
+                const int columns = columnCount();
+                if (rows > 0 && columns > 0) {
+                    emit dataChanged(index(0, 0),
+                            index(rows - 1, columns - 1),
+                            {PlayedMark});
+                }
+            });
 }
 
 QVariant QmlLibraryTrackListModel::data(const QModelIndex& proxyIndex, int role) const {
@@ -157,6 +191,17 @@ QVariant QmlLibraryTrackListModel::data(const QModelIndex& proxyIndex, int role)
     case CoverArt: {
         QString location;
         if (pTrackTableModel != nullptr) {
+            // The artwork exported by Rekordbox (a .jpg on the drive), as
+            // the files on drives often have no cover of their own
+            const int artworkColumn = pTrackTableModel->fieldIndex(QStringLiteral("artwork"));
+            if (artworkColumn >= 0) {
+                const QString artwork = QIdentityProxyModel::data(
+                        proxyIndex.siblingAtColumn(artworkColumn), Qt::DisplayRole)
+                                                .toString();
+                if (!artwork.isEmpty() && QFileInfo::exists(artwork)) {
+                    return QUrl::fromLocalFile(artwork);
+                }
+            }
             location = QIdentityProxyModel::data(
                     proxyIndex.siblingAtColumn(pTrackTableModel->fieldIndex(
                             ColumnCache::COLUMN_TRACKLOCATIONSTABLE_LOCATION)),
@@ -178,6 +223,23 @@ QVariant QmlLibraryTrackListModel::data(const QModelIndex& proxyIndex, int role)
     case Delegate:
         return QVariant::fromValue(pColumn->delegate());
         break;
+    case PlayedMark: {
+        QString location;
+        if (pTrackTableModel != nullptr) {
+            location = QIdentityProxyModel::data(
+                    proxyIndex.siblingAtColumn(pTrackTableModel->fieldIndex(
+                            ColumnCache::COLUMN_TRACKLOCATIONSTABLE_LOCATION)),
+                    Qt::DisplayRole)
+                               .toString();
+        } else {
+            // The folder browser keeps the columns of BrowseTableModel
+            location = QIdentityProxyModel::data(
+                    proxyIndex.siblingAtColumn(COLUMN_NATIVELOCATION),
+                    Qt::DisplayRole)
+                               .toString();
+        }
+        return QmlPlayedTracks::instance()->contains(location);
+    }
     }
     if (pColumn->columnIdx() < 0) {
         // Use proxyIndex.column()
@@ -185,6 +247,58 @@ QVariant QmlLibraryTrackListModel::data(const QModelIndex& proxyIndex, int role)
     }
     return QIdentityProxyModel::data(
             proxyIndex.siblingAtColumn(sourceColumn(pColumn->columnIdx())), role);
+}
+
+QVariantMap QmlLibraryTrackListModel::rowInfo(int row) const {
+    QVariantMap info;
+    if (row < 0 || row >= rowCount() || sourceModel() == nullptr) {
+        return info;
+    }
+    static const QList<QPair<QString, ColumnCache::Column>> kFields = {
+            {QStringLiteral("title"), ColumnCache::COLUMN_LIBRARYTABLE_TITLE},
+            {QStringLiteral("artist"), ColumnCache::COLUMN_LIBRARYTABLE_ARTIST},
+            {QStringLiteral("album"), ColumnCache::COLUMN_LIBRARYTABLE_ALBUM},
+            {QStringLiteral("albumArtist"), ColumnCache::COLUMN_LIBRARYTABLE_ALBUMARTIST},
+            {QStringLiteral("genre"), ColumnCache::COLUMN_LIBRARYTABLE_GENRE},
+            {QStringLiteral("comment"), ColumnCache::COLUMN_LIBRARYTABLE_COMMENT},
+            {QStringLiteral("composer"), ColumnCache::COLUMN_LIBRARYTABLE_COMPOSER},
+            {QStringLiteral("grouping"), ColumnCache::COLUMN_LIBRARYTABLE_GROUPING},
+            {QStringLiteral("year"), ColumnCache::COLUMN_LIBRARYTABLE_YEAR},
+            {QStringLiteral("trackNumber"), ColumnCache::COLUMN_LIBRARYTABLE_TRACKNUMBER},
+            {QStringLiteral("bpm"), ColumnCache::COLUMN_LIBRARYTABLE_BPM},
+            {QStringLiteral("key"), ColumnCache::COLUMN_LIBRARYTABLE_KEY},
+            {QStringLiteral("duration"), ColumnCache::COLUMN_LIBRARYTABLE_DURATION},
+            {QStringLiteral("rating"), ColumnCache::COLUMN_LIBRARYTABLE_RATING},
+            {QStringLiteral("timesPlayed"), ColumnCache::COLUMN_LIBRARYTABLE_TIMESPLAYED},
+            {QStringLiteral("lastPlayed"), ColumnCache::COLUMN_LIBRARYTABLE_LAST_PLAYED_AT},
+            {QStringLiteral("added"), ColumnCache::COLUMN_LIBRARYTABLE_DATETIMEADDED},
+            {QStringLiteral("fileType"), ColumnCache::COLUMN_LIBRARYTABLE_FILETYPE},
+            {QStringLiteral("bitrate"), ColumnCache::COLUMN_LIBRARYTABLE_BITRATE},
+            {QStringLiteral("sampleRate"), ColumnCache::COLUMN_LIBRARYTABLE_SAMPLERATE},
+            {QStringLiteral("location"), ColumnCache::COLUMN_TRACKLOCATIONSTABLE_LOCATION},
+    };
+    const QModelIndex first = index(row, 0);
+    for (const auto& [name, column] : kFields) {
+        const int source = sourceColumn(column);
+        if (source < 0 || source >= sourceModel()->columnCount()) {
+            continue;
+        }
+        const QModelIndex sourceIndex =
+                QIdentityProxyModel::mapToSource(first).siblingAtColumn(source);
+        const QVariant value = sourceModel()->data(sourceIndex, Qt::DisplayRole);
+        if (value.isValid() && !value.toString().isEmpty()) {
+            info.insert(name, value);
+        }
+    }
+    const QVariant cover = data(first, CoverArt);
+    if (cover.isValid()) {
+        info.insert(QStringLiteral("cover"), cover);
+    }
+    const QVariant color = data(first, Qt::DecorationRole);
+    if (color.isValid() && color.value<QColor>().isValid()) {
+        info.insert(QStringLiteral("color"), color);
+    }
+    return info;
 }
 
 int QmlLibraryTrackListModel::columnCount(const QModelIndex& parent) const {

@@ -36,6 +36,18 @@ class QmlLibraryTrackListColumn : public QObject {
         Bitrate = ColumnCache::COLUMN_LIBRARYTABLE_BITRATE,
         DateAdded = ColumnCache::COLUMN_LIBRARYTABLE_DATETIMEADDED,
         Position = ColumnCache::COLUMN_PLAYLISTTRACKSTABLE_POSITION,
+        Genre = ColumnCache::COLUMN_LIBRARYTABLE_GENRE,
+        Comment = ColumnCache::COLUMN_LIBRARYTABLE_COMMENT,
+        AlbumArtist = ColumnCache::COLUMN_LIBRARYTABLE_ALBUMARTIST,
+        Composer = ColumnCache::COLUMN_LIBRARYTABLE_COMPOSER,
+        Grouping = ColumnCache::COLUMN_LIBRARYTABLE_GROUPING,
+        TrackNumber = ColumnCache::COLUMN_LIBRARYTABLE_TRACKNUMBER,
+        Duration = ColumnCache::COLUMN_LIBRARYTABLE_DURATION,
+        Rating = ColumnCache::COLUMN_LIBRARYTABLE_RATING,
+        TimesPlayed = ColumnCache::COLUMN_LIBRARYTABLE_TIMESPLAYED,
+        LastPlayed = ColumnCache::COLUMN_LIBRARYTABLE_LAST_PLAYED_AT,
+        SampleRate = ColumnCache::COLUMN_LIBRARYTABLE_SAMPLERATE,
+        Color = ColumnCache::COLUMN_LIBRARYTABLE_COLOR,
     };
     Q_ENUM(SQLColumns)
     enum class Role {

@@ -93,22 +93,25 @@ Rectangle {
         featureView.expand(row);
         return false;
     }
-    // Collapses the selected source or moves to its parent
+    // Collapses the selected source or moves to its parent. Returns false
+    // if there was nothing to go back to (a closed top level source).
     function collapseCurrent() {
         const row = root.currentRow();
         if (row < 0) {
-            return;
+            return false;
         }
         if (featureView.isExpanded(row)) {
             featureView.collapse(row);
-            return;
+            return true;
         }
         const parentIndex = featureView.index(row, 0).parent;
         if (parentIndex.valid) {
             const parentRow = featureView.rowAtIndex(parentIndex);
             featureView.collapse(parentRow);
             root.selectRow(parentRow);
+            return true;
         }
+        return false;
     }
 
     color: Theme.backgroundColor

@@ -20,7 +20,9 @@ class QmlLibraryTrackListModel : public QIdentityProxyModel {
         Track = Qt::UserRole,
         FileURL,
         CoverArt,
-        Delegate
+        Delegate,
+        // The track was played past the threshold (QmlPlayedTracks)
+        PlayedMark
     };
     Q_ENUM(Roles);
 
@@ -68,6 +70,12 @@ class QmlLibraryTrackListModel : public QIdentityProxyModel {
     int columnCount(const QModelIndex& index = QModelIndex()) const override;
     Q_INVOKABLE QUrl getUrl(int row) const;
     Q_INVOKABLE mixxx::qml::QmlTrackProxy* getTrack(int row) const;
+    /// The metadata of a row as shown in the list, by field name (title,
+    /// artist, album, genre, comment, bpm, key, year, duration, rating,
+    /// ...), for the INFO panel. Unlike getTrack(), it doesn't add tracks of
+    /// external libraries (Rekordbox...) or folders to the library. Fields
+    /// the source doesn't have are left out.
+    Q_INVOKABLE QVariantMap rowInfo(int row) const;
     Q_INVOKABLE TrackModel::Capabilities getCapabilities() const;
     Q_INVOKABLE bool hasCapabilities(TrackModel::Capabilities caps) const;
     Q_INVOKABLE void search(const QString& searchText);

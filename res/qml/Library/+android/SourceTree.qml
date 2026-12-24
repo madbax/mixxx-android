@@ -181,6 +181,24 @@ Mixxx.LibrarySourceTree {
             }
         },
         Mixxx.TrackListColumn {
+            autoHideWidth: 620
+            columnIdx: Mixxx.TrackListColumn.SQLColumns.Genre
+            fillSpan: 1
+            label: qsTr("Genre")
+
+            delegate: DefaultDelegate {
+            }
+        },
+        Mixxx.TrackListColumn {
+            autoHideWidth: 900
+            columnIdx: Mixxx.TrackListColumn.SQLColumns.Comment
+            fillSpan: 1
+            label: qsTr("Comment")
+
+            delegate: DefaultDelegate {
+            }
+        },
+        Mixxx.TrackListColumn {
             autoHideWidth: 750
             columnIdx: Mixxx.TrackListColumn.SQLColumns.Year
             label: qsTr("Year")
@@ -323,36 +341,12 @@ Mixxx.LibrarySourceTree {
         }
     ]
 
+    // 2: the key of a deck, 1: mixes with it, 0: neither. Compares the
+    // keys themselves, so it works in every key notation.
     function checkCamelotCompatibility(trackKey) {
         if (!trackKey || trackKey === "") return 0;
-        var d1 = (deck1KeyProxy.value || "").toString().trim().toUpperCase();
-        var d2 = (deck2KeyProxy.value || "").toString().trim().toUpperCase();
-        var tk = trackKey.toString().trim().toUpperCase();
-
-        function matchOne(deckKey, tKey) {
-            if (!deckKey || deckKey === "") return 0;
-            if (deckKey === tKey) return 2; // Perfect exact match
-
-            var m1 = deckKey.match(/^(\d{1,2})([AB])$/);
-            var m2 = tKey.match(/^(\d{1,2})([AB])$/);
-            if (m1 && m2) {
-                var num1 = parseInt(m1[1]);
-                var let1 = m1[2];
-                var num2 = parseInt(m2[1]);
-                var let2 = m2[2];
-
-                if (let1 === let2) {
-                    var diff = Math.abs(num1 - num2);
-                    if (diff === 1 || diff === 11) return 1; // Harmonic match (+/- 1 step)
-                }
-                if (num1 === num2 && let1 !== let2) return 1; // Relative major/minor
-            }
-            return 0;
-        }
-
-        var res1 = matchOne(d1, tk);
-        var res2 = matchOne(d2, tk);
-        return Math.max(res1, res2);
+        return Math.max(Mixxx.KeyUtils.harmonicMatch(deck1KeyProxy.value, trackKey),
+                Mixxx.KeyUtils.harmonicMatch(deck2KeyProxy.value, trackKey));
     }
 
     component KeyDelegate: LibraryComponent.Cell {

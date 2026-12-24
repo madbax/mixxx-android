@@ -370,6 +370,14 @@ class QmlConfigProxy : public QmlConfigProxyBase {
     Q_INVOKABLE QVariantList colorPalette(const QString& paletteName) const;
 
     Q_INVOKABLE QStringList paletteNames() const;
+
+    /// The key notation of the library, the decks and the controllers, by
+    /// its name in the settings: "OpenKey", "OpenKey/Traditional",
+    /// "Lancelot" (alphanumeric, 1A-12B), "Lancelot/Traditional",
+    /// "Traditional" or "Custom". Setting it applies it at once, like the
+    /// key preferences of the desktop.
+    Q_INVOKABLE QString keyNotation() const;
+    Q_INVOKABLE void setKeyNotation(const QString& notationName);
   signals:
     void hotcueColorPaletteChanged();
     void trackColorPaletteChanged();
